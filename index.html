@@ -149,7 +149,7 @@ body::before{background:radial-gradient(55% 38% at 8% 4%,rgba(77,148,255,.32),tr
 .tile.gh{opacity:.92;transform:scale(1.08);box-shadow:0 14px 30px rgba(0,0,0,.6)}
 .tile.ov{outline:2px dashed #3be596}
 .tile,.bub{-webkit-touch-callout:none}
-.tile img,.nft img,.rc img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}.tile{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}[style*="ff2d95"]{background-size:200% 200%!important;animation:rbw 3s linear infinite alternate}@keyframes rbw{from{background-position:0% 50%}to{background-position:100% 50%}}html{-webkit-text-size-adjust:100%}body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}</style></head><body>
+.tile img,.nft img,.rc img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}.tile{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}[style*="ff2d95"]{background-size:200% 200%!important;animation:rbw 3s linear infinite alternate}@keyframes rbw{from{background-position:0% 50%}to{background-position:100% 50%}}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff4d5e;margin-left:4px}.cmsg{max-width:80%;padding:8px 12px;border-radius:16px;margin:6px 0;background:rgba(255,255,255,.1);width:fit-content;word-break:break-word}.cmsg.me{margin-left:auto;background:linear-gradient(135deg,#3be596,#14a869);color:#00170a}.cmsg small{display:block;font-size:10px;opacity:.6;text-align:right}html{-webkit-text-size-adjust:100%}body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}</style></head><body>
 <header><b>$ Z Trade</b><button id="bal" class="glass" onclick="openEx()"></button></header>
 <div id="bst"></div><main id="v"></main>
 <nav id="nav" class="glass"><div id="tabs">
@@ -158,6 +158,7 @@ body::before{background:radial-gradient(55% 38% at 8% 4%,rgba(77,148,255,.32),tr
 <button data-t="c"><span>📈</span>Рынок</button>
 <button data-t="w"><span>🎮</span>Игры</button>
 <button data-t="u"><span>🔎</span>Игроки</button>
+<button data-t="h"><span>💬</span>Чаты</button>
 </div><div id="ind"><div class="cl" id="cl"></div></div></nav>
 <div id="sh" onclick="if(event.target==this)closeSh()"><div class="glass" id="shb"></div></div>
 <div id="cs"></div><div id="toast" class="glass"></div>
@@ -193,7 +194,7 @@ const AV=['😎','🤑','🦸','🧙','🥷','🤖','👻','🐱','🦊','🐶',
 let tab='p',bc='st',tm,introDone=false,spinning=false,rot=0,cg={on:0};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),1800)}
 function updBal(){$('#bal').innerHTML=K.map(c=>`<span>${c.s} ${f(S[c.k])}</span>`).join('')}
-const NV=['p','s','c','w','u'],nav=$('#nav'),tabs=$('#tabs'),ind=$('#ind'),cl=$('#cl');let mt,dr=null;
+const NV=['p','s','c','w','u','h'],nav=$('#nav'),tabs=$('#tabs'),ind=$('#ind'),cl=$('#cl');let mt,dr=null;
 cl.innerHTML=tabs.innerHTML;
 const tw=()=>tabs.offsetWidth/NV.length,sx=i=>i*tw()+4;
 function put(x,m,i){ind.style.transform=`translateX(${x}px) scale(${m?1.3:.97},${m?1.42:.9})`;cl.style.transform=`translateX(${-x}px)`;[...cl.children].forEach((b,j)=>b.classList.toggle('on',j==i))}
@@ -243,7 +244,7 @@ async function findU(){
 function showPlayer(u,d){
  plOwn=(Array.isArray(d.own)?d.own:[]).filter(a=>NF[a[0]]&&CL[a[1]]).slice(0,60).map((a,i)=>({uid:i+1,id:a[0],c:a[1]}));
  const W=Math.min(innerWidth,520)-32;
- $('#sr').innerHTML=stageHTML(plOwn,AV.includes(d.ava)?d.ava:'😎',W,340,'openP',1)+`<div class="who"><b>${esc(String(d.nick||'').slice(0,14))}</b><div class="mut">@${esc(u)}</div></div><div class="glass card" style="text-align:center">⭐ капитал ${f(+d.w||0)} · 🔥 ${+d.s||0} · NFT ${plOwn.length}</div><button class="btn go" style="width:100%" onclick="giftSheet('${u}')">🎁 Подарить игроку</button><button class="btn" style="width:100%;margin-top:8px" onclick="bSheet('${u}')">⚔️ Вызвать на батл</button>`}
+ $('#sr').innerHTML=stageHTML(plOwn,AV.includes(d.ava)?d.ava:'😎',W,340,'openP',1)+`<div class="who"><b>${esc(String(d.nick||'').slice(0,14))}</b><div class="mut">@${esc(u)}</div></div><div class="glass card" style="text-align:center">⭐ капитал ${f(+d.w||0)} · 🔥 ${+d.s||0} · NFT ${plOwn.length}</div><button class="btn go" style="width:100%" onclick="giftSheet('${u}')">🎁 Подарить игроку</button><button class="btn" style="width:100%;margin-top:8px" onclick="frAdd('${u}')">➕ Добавить в друзья</button><button class="btn" style="width:100%;margin-top:8px" onclick="bSheet('${u}')">⚔️ Вызвать на батл</button>`}
 function openP(u){const o=plOwn.find(z=>z.uid==u);if(!o)return;const x=NF[o.id];
  sheet(`<div class="pv" style="background:${CL[o.c].bg}"><img src="${x.img}"></div><b style="font-size:20px">${x.n}</b><div class="mut" style="margin:4px 0 12px">Фон: <b style="color:var(--tx)">${CL[o.c].n}</b> (${CL[o.c].t}) · цена ⭐ ${f(val(o))}</div><button class="btn" style="width:100%" onclick="closeSh()">Закрыть</button>`)}
 function stageHTML(own,ava,W,H,fn,intro,av){
@@ -335,6 +336,8 @@ async function pullInbox(){
    const r=await fetch(DBU()+'/inbox/'+S.user+'/'+key+'.json',{method:'DELETE'});if(!r.ok)continue;
    const from=' · от @'+String(it.from||'?').slice(0,16);
    if(it.t=='n'&&NF[it.id]&&CL[it.c]){S.own.push({uid:++S.uid,id:it.id,c:it.c});got.push(NF[it.id].n+' ('+CL[it.c].n+')'+from)}
+   else if(it.t=='f'&&UOK(String(it.from))){const f0=String(it.from);if(!S.fr.includes(f0)&&!S.fq.includes(f0)){if(S.fo.includes(f0)){S.fr.push(f0);S.fo=S.fo.filter(x=>x!=f0);got.push('🤝 @'+f0+' теперь твой друг')}else{S.fq.push(f0);got.push('➕ Заявка в друзья'+from)}}}
+   else if(it.t=='fa'&&UOK(String(it.from))&&S.fo.includes(String(it.from))){const f0=String(it.from);S.fr.push(f0);S.fo=S.fo.filter(x=>x!=f0);got.push('🤝 @'+f0+' принял заявку')}
    else if(it.t=='c'&&KM[it.k]&&+it.a>0&&+it.a<=1e9){S[it.k]+=+it.a;got.push(f(+it.a)+' '+KM[it.k].s+from)}
    else if(it.t=='b'&&/^[a-z0-9]{6,20}$/.test(it.id)&&!S.bt.some(z=>z.id==it.id)){const e={id:it.id,r:'b',o:String(it.from||'').slice(0,16),s:'inv'};S.bt.unshift(e);inv=1;
     dbGet('battles/'+it.id).then(b=>{if(b&&b.b===S.user){e.cs=(b.cs||[]).filter(k=>CS[k]).slice(0,5);e.p=e.cs.reduce((a,k)=>a+CS[k].p,0);save();if(tab=='u')render()}}).catch(()=>{})}}
@@ -344,7 +347,7 @@ async function pullInbox(){
     if($('#sh').classList.contains('on'))toast('🎁 Тебе прислали подарок');else sheet(`<div class="val">🎁</div><b style="display:block;text-align:center">Тебе прислали подарки</b><div class="mut" style="margin:6px 0 12px;text-align:center">${m}</div><button class="btn go" style="width:100%" onclick="closeSh()">Спасибо!</button>`)}}}}
  catch(_){}pulling=0}
 /* ---- батлы кейсов ---- */
-S.bt=S.bt||[];S.pos=S.pos||{};
+S.bt=S.bt||[];S.pos=S.pos||{};S.fr=S.fr||[];S.fo=S.fo||[];S.fq=S.fq||[];S.seen=S.seen||{};
 let bcx={u:'',cs:[]},polling=0,dgT=0,cd=null;
 function hs(t){let h=1779033703^t.length;for(let i=0;i<t.length;i++){h=Math.imul(h^t.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^h>>>16)>>>0}
 function rngS(t){let a=hs(t);return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
@@ -432,6 +435,36 @@ addEventListener('pointermove',e=>{if(!cd)return;if(!cd.on){if(Math.hypot(e.clie
 const endCd=e=>{if(!cd)return;clearTimeout(cd.tm);if(cd.on){dgT=Date.now();cd.c.remove();const o=document.elementFromPoint(e.clientX,e.clientY),h=o&&o.closest&&o.closest('.tile[data-u]');
  if(h&&h!==cd.t){const a=S.own.findIndex(z=>z.uid==cd.t.dataset.u),b=S.own.findIndex(z=>z.uid==h.dataset.u);if(a>=0&&b>=0){const m=S.own.splice(a,1)[0];S.own.splice(b,0,m);save()}}render()}cd=null};
 addEventListener('pointerup',endCd);addEventListener('pointercancel',endCd);
+/* ---- друзья и чаты ---- */
+let cu='',chNew={},chLast={},chFirst=0;
+const UOK=u=>/^[a-z0-9_]{4,16}$/.test(u),ckey=u=>[S.user,u].sort().join('~');
+async function frAdd(u){u=(u||$('#fu').value).trim().replace(/^@/,'').toLowerCase();
+ if(!DBU())return toast('Сервер игроков не подключён');if(!S.user)return toast('Сначала задай юзернейм в профиле');
+ if(!UOK(u)||u==S.user)return toast('Укажи юзернейм друга');if(S.fr.includes(u))return toast('Уже в друзьях');
+ try{if(!await dbGet('u/'+u))return toast('Игрок не найден');if(S.fq.includes(u))return frOk(u);
+  const r=await fetch(DBU()+'/inbox/'+u+'.json',{method:'POST',body:JSON.stringify({t:'f',from:S.user})});if(!r.ok)throw 0;
+  if(!S.fo.includes(u))S.fo.push(u);save();toast('Заявка отправлена @'+u);if($('#fu'))$('#fu').value=''}catch(_){toast('Не удалось отправить')}}
+async function frOk(u){S.fq=S.fq.filter(x=>x!=u);if(!S.fr.includes(u))S.fr.push(u);save();render();
+ try{await fetch(DBU()+'/inbox/'+u+'.json',{method:'POST',body:JSON.stringify({t:'fa',from:S.user})})}catch(_){}}
+function frNo(u){S.fq=S.fq.filter(x=>x!=u);save();render()}
+function unfr(u){S.fr=S.fr.filter(x=>x!=u);S.fo=S.fo.filter(x=>x!=u);cu='';save();render()}
+async function chGet(u,n){const r=await fetch(DBU()+'/chats/'+ckey(u)+'.json?orderBy=%22%24key%22&limitToLast='+n);if(!r.ok)throw 0;const d=await r.json();
+ return d?Object.values(d).filter(m=>m&&typeof m.t=='string'&&(m.f==S.user||m.f==u)).sort((a,b)=>a.ts-b.ts):[]}
+async function chLoad(){if(!cu||!DBU())return;
+ try{const ms=await chGet(cu,50),box=$('#cm');if(!box||tab!='h')return;const bot=box.scrollTop+box.clientHeight>=box.scrollHeight-40;
+  box.innerHTML=ms.map(m=>`<div class="cmsg ${m.f==S.user?'me':''}">${esc(m.t.slice(0,300))}<small>${new Date(+m.ts||0).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')||'<div class="mut">Напиши первое сообщение</div>';
+  if(bot||chFirst){box.scrollTop=box.scrollHeight;chFirst=0}
+  if(ms.length){S.seen[cu]=ms[ms.length-1].ts;save()}chNew[cu]=0}catch(_){}}
+async function chSend(){const i=$('#ci'),t=i.value.trim().slice(0,300);if(!t||!cu||!DBU())return;i.value='';
+ try{const r=await fetch(DBU()+'/chats/'+ckey(cu)+'.json',{method:'POST',body:JSON.stringify({f:S.user,t,ts:Date.now()})});if(!r.ok)throw 0;chLoad()}catch(_){toast('Не отправилось');i.value=t}}
+async function chPoll(){if(!S.user||!DBU())return;
+ for(const u of S.fr.slice(0,20)){try{const ms=await chGet(u,1),m=ms[ms.length-1];if(!m)continue;chLast[u]=(m.f==S.user?'Ты: ':'')+m.t.slice(0,24);
+  if(m.f!=S.user&&m.ts>(S.seen[u]||0)&&!(tab=='h'&&cu==u)){if(!chNew[u])toast('💬 @'+u+': '+m.t.slice(0,40));chNew[u]=1}}catch(_){}}
+ if(tab=='h'&&!cu)render()}
+function chatView(){const v=$('#v');
+ if(cu){chFirst=1;v.innerHTML=`<div class="row2" style="margin-bottom:8px"><button class="btn" style="flex:none;padding:8px 14px" onclick="cu='';render()">←</button><b>@${esc(cu)}</b><button class="lnk" onclick="unfr('${cu}')">Удалить</button></div><div class="glass card" id="cm" style="height:52vh;overflow-y:auto;padding:10px"></div><div class="row"><input id="ci" maxlength="300" placeholder="Сообщение…" autocomplete="off" onkeydown="if(event.key=='Enter')chSend()"><button class="btn go" style="flex:none;padding:0 18px" onclick="chSend()">➤</button></div>`;chLoad();return}
+ v.innerHTML=`<div class="glass card"><b>Добавить друга</b><div class="row" style="margin-top:8px"><input id="fu" placeholder="@юзернейм" autocapitalize="none" autocomplete="off"><button class="btn go" style="flex:none;padding:0 16px" onclick="frAdd()">+</button></div></div>${S.fq.length?`<div class="glass card"><b>Заявки в друзья</b>${S.fq.map(u=>`<div class="row2" style="margin-top:8px"><span>@${esc(u)}</span><span><button class="btn go" style="flex:none;padding:8px 12px" onclick="frOk('${u}')">Принять</button> <button class="btn" style="flex:none;padding:8px 12px" onclick="frNo('${u}')">Отказ</button></span></div>`).join('')}</div>`:''}<div class="glass card"><b>Друзья</b>${S.fr.length?S.fr.map(u=>`<div class="row2" style="margin-top:12px;cursor:pointer" onclick="cu='${u}';render()"><span>💬 @${esc(u)}${chNew[u]?' <i class="dot"></i>':''}</span><span class="mut" style="font-size:13px">${esc(chLast[u]||'')}</span></div>`).join(''):'<div class="mut" style="margin-top:6px">Пока никого. Открой профиль игрока в «Игроки» и отправь заявку, либо введи юзернейм выше.</div>'}</div>`}
+setInterval(()=>{if(tab=='h'&&cu)chLoad()},4000);
 function render(){
  updBal();const v=$('#v');
  if(tab=='p'){
@@ -440,6 +473,7 @@ function render(){
   stageDrag();colDrag();if(!introDone){introDone=true;requestAnimationFrame(()=>requestAnimationFrame(()=>$('#stg').classList.add('in')))}
  }else if(tab=='s'){v.innerHTML=seg(sh2,'sh2',[['n','NFT'],['c','Кейсы']])+(sh2=='c'?casesHTML():nftHTML())
  }else if(tab=='w'){v.innerHTML=seg(gm,'gm',[['w','🎡 Колесо'],['m','⛏ Шахта']])+(gm=='m'?minerHTML():wheelHTML());minerUp()
+ }else if(tab=='h'){chatView()
  }else if(tab=='u'){v.innerHTML=`<div class="glass card"><b>Поиск игроков</b><div class="mut" style="margin:2px 0 10px">Введи юзернейм и загляни в чужой профиль</div><input id="sq" placeholder="@username" autocapitalize="none" autocomplete="off"><button class="btn go" style="width:100%;margin-top:8px" onclick="findU()">Найти</button></div><div id="sr"></div>${battlesHTML()}`
  }else{
   if(cg.on){v.innerHTML=`<div class="glass card"><div class="mut" style="text-align:center">Ставка ${f(cg.bet)} ${KM[cg.cur].s}</div><div class="val" id="cv2"></div><canvas id="cv"></canvas><div class="row"><button class="btn go" style="font-size:18px" onclick="cash()">Забрать</button></div></div>`;chartDraw()}
@@ -507,5 +541,6 @@ setInterval(()=>{bt();minerUp()},1000);bt();
 if(!S.v3){S.v3=1;S.adm=0}
 if(!S.v7){S.v7=1;S.v6=1;S.v5=1;S.v4=1;S.st+=1000;S.boostUntil=Date.now()+36e5;save();updBal();bt();sheet(`<div class="val">🎉</div><div class="val" style="font-size:26px;margin:6px 0">Новое обновление!</div><div class="val" style="font-size:22px;color:var(--gold)">+1000 ⭐</div><div class="mut" style="text-align:center;margin:8px 0 12px">Первый час: выше шансы в колесе, кейсах, фонах NFT и шахте (кроме рынка). Новый фон: 🌈 радужный.</div><button class="btn go" style="width:100%" onclick="closeSh()">Играть</button>`)}
 pullInbox();pollBattles();setInterval(pullInbox,30000);setInterval(pollBattles,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullInbox()});
+chPoll();setInterval(chPoll,30000);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
