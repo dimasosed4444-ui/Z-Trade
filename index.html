@@ -220,7 +220,7 @@ t:{p:650,n:'Кейс сокровищ',only:[28,29,30,31],inv:1,bg:'linear-gradi
 e:{p:1100,n:'Элитный кейс',only:[23,24,25,26,27,28,29,30,31],inv:1,bg:'linear-gradient(135deg,#f43f5e,#a855f7 55%,#3b82f6)',d:'все 9 новых NFT',fix:{23:.001}},
 n:{p:150,n:'Кейс ниндзя',only:[1,32],fix:{32:.0001},bg:'linear-gradient(135deg,#0ea5e9,#22c55e 60%,#facc15)',d:'зомби-мишка и лягушонок-ниндзя'}};
 const pk=()=>{const r=Math.random()*100;return r<50?0:r<75?1:r<85?2:3};
-function roll(){const L=lvlC();if(Math.random()*100<[.5,1,3][L])return 'z';const r=Math.random()*100,T=[[65,90,97.5],[45,77,91],[30,60,85]][L];return r<T[0]?'b':r<T[1]?'g':r<T[2]?'k':'y'}
+function roll(){const L=lvlC(),P=PW();if(Math.random()*100<Math.max([.5,1,3][L],.5*P))return 'z';const r=Math.random()*100,u=Math.min(1,(P-1)/9);let T=[[65,90,97.5],[45,77,91],[30,60,85]][L];if(P>1)T=T.map((v,i)=>v+([10,35,65][i]-v)*u);return r<T[0]?'b':r<T[1]?'g':r<T[2]?'k':'y'}
 
 const AV=['😎','🤑','🦸','🧙','🥷','🤖','👻','🐱','🦊','🐶','🌟','🔥'];
 let tab='p',bc='st',tm,introDone=false,spinning=false,rot=0,cg={on:0};
@@ -251,6 +251,7 @@ let sh2='n',gm='w',plOwn=[],pt;
 const DB_URL='https://gggg-b5a2f-default-rtdb.asia-southeast1.firebasedatabase.app';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const boosted=()=>Date.now()<Math.max(S.boostUntil,S.evUntil||0);
+const PW=()=>Date.now()<(S.evUntil||0)?Math.max(1,Math.min(10,+S.evPow||1)):1;
 const worth=()=>K.reduce((a,c)=>a+S[c.k]*c.v,0)+S.own.reduce((a,o)=>a+val(o),0);
 const seg=(cur,k,a)=>`<div class="seg glass">${a.map(x=>`<button class="${cur==x[0]?'on':''}" onclick="${k}='${x[0]}';render()">${x[1]}</button>`).join('')}</div>`;
 /* ---- сервер игроков (Firebase Realtime Database, REST) ---- */
@@ -293,17 +294,17 @@ function dailyHTML(){const k=stk(),m=new Date();m.setHours(24,0,0,0);const h=Mat
 /* ---- шахта ---- */
 const EN=25,RG=8000;
 function enNow(){const t=Date.now(),g=Math.floor((t-S.enT)/RG);if(g>0){S.en=Math.min(EN,S.en+g);S.enT=S.en>=EN?t:S.enT+g*RG}return S.en}
-function mine(){if(enNow()<1)return toast('Энергия закончилась, чуть-чуть подожди');if(S.en>=EN)S.enT=Date.now();S.en--;S.st+=boosted()?2:1;save();updBal();minerUp()}
+function mine(){if(enNow()<1)return toast('Энергия закончилась, чуть-чуть подожди');if(S.en>=EN)S.enT=Date.now();S.en--;S.st+=Math.max(boosted()?2:1,PW());save();updBal();minerUp()}
 function minerUp(){const b=$('#enb');if(!b)return;const e=enNow();b.style.width=e/EN*100+'%';$('#ent').textContent=`Энергия ${e}/${EN}`+(e<EN?` · +1 через ${Math.max(1,Math.ceil((S.enT+RG-Date.now())/1000))} с`:'')}
 const minerHTML=()=>`<div class="glass card" style="text-align:center"><b>Шахта</b><div class="mut">Бесплатная игра для тех, у кого кончились звёзды: тапай по кристаллу, 1 ⭐ за тап. Энергия восстанавливается сама.</div><button class="ore" onclick="mine()">💎</button><div class="bar"><i id="enb"></i></div><div class="mut" id="ent"></div></div>`;
 /* ---- кейсы ---- */
-function odds(){const ex=boosted()?.75:1,w=NF.map(x=>x.only||(x.lim&&!S.stock[x.id])?0:1/Math.pow(x.p,ex)),t=w.reduce((a,b)=>a+b,0);return w.map(v=>v/t)}
+function odds(){const ex=Math.max(.15,Math.min(boosted()?.75:1,PW()>1?1-.085*PW():1)),w=NF.map(x=>x.only||(x.lim&&!S.stock[x.id])?0:1/Math.pow(x.p,ex)),t=w.reduce((a,b)=>a+b,0);return w.map(v=>v/t)}
 const TIER=p=>p<150?'#8a93a6':p<300?'#4b8bff':p<600?'#a855f7':p<1000?'#ff4d5e':'#ffc53d';
 const cbg=k=>CS[k].bg||CL[k].bg;
-function pw(k){const o=CS[k].only;return NF.map(x=>!o.includes(x.id)||(x.lim&&!S.stock[x.id])?0:Math.pow(x.p,CS[k].inv?-[1,.7,.45][lvlC()]:[0,.35,.7][lvlC()]))}
+function pw(k){const o=CS[k].only;return NF.map(x=>!o.includes(x.id)||(x.lim&&!S.stock[x.id])?0:Math.pow(x.p,CS[k].inv?-Math.min([1,.7,.45][lvlC()],PW()>1?Math.max(.05,1-.095*PW()):1):Math.max([0,.35,.7][lvlC()],PW()>1?Math.min(1.4,.14*PW()):0)))}
 function pick(k){const cs=CS[k];let i,c;
  if(cs.only){const w=pw(k);const fx=cs.fix||{};let fa=Math.random();for(const id in fx){if(fa<fx[id])return [+id,roll()];fa-=fx[id]}for(const id in fx)w[id]=0;const t=w.reduce((a,b)=>a+b,0);if(!t)return null;let r=Math.random()*t;for(i=0;i<w.length-1;i++){r-=w[i];if(r<0)break}c=roll()}
- else{const pr=odds();let r=Math.random();for(i=0;i<pr.length-1;i++){r-=pr[i];if(r<0)break}c=Math.random()<[.005,.01,.03][lvlC()]?'z':k}
+ else{const pr=odds();let r=Math.random();for(i=0;i<pr.length-1;i++){r-=pr[i];if(r<0)break}c=Math.random()<Math.max([.005,.01,.03][lvlC()],.005*PW())?'z':k}
  return [i,c]}
 function cntSheet(k){sheet(`<b>${CS[k].n}</b><div class="mut" style="margin:4px 0 12px">Сколько кейсов открыть сразу?</div><div class="g3">${[1,2,3,4,5].map(n=>`<button class="btn${S.st>=CS[k].p*n?' go':''}" onclick="closeSh();openCase('${k}',${n})">×${n}<br><small>⭐ ${f(CS[k].p*n)}</small></button>`).join('')}</div><button class="btn" style="width:100%;margin-top:10px" onclick="closeSh()">Отмена</button>`)}
 function openCase(k,n){n=n||1;const cs=CS[k];if(S.st<cs.p*n)return toast('Не хватает ⭐');
@@ -379,7 +380,7 @@ async function pullInbox(){
     if($('#sh').classList.contains('on'))toast('🎁 Тебе прислали подарок');else sheet(`<div class="val">🎁</div><b style="display:block;text-align:center">Тебе прислали подарки</b><div class="mut" style="margin:6px 0 12px;text-align:center">${m}</div><button class="btn go" style="width:100%" onclick="closeSh()">Спасибо!</button>`)}}}}
  catch(_){}pulling=0}
 /* ---- батлы кейсов ---- */
-S.bt=S.bt||[];S.pos=S.pos||{};S.fr=S.fr||[];S.fo=S.fo||[];S.fq=S.fq||[];S.seen=S.seen||{};S.pbs=S.pbs||[];S.pbg=S.pbg==null?-1:S.pbg;S.lk=S.lk||{};S.lkC=S.lkC||0;S.lkW=S.lkW||0;S.evs=S.evs||[];S.evUntil=S.evUntil||0;
+S.bt=S.bt||[];S.pos=S.pos||{};S.fr=S.fr||[];S.fo=S.fo||[];S.fq=S.fq||[];S.seen=S.seen||{};S.pbs=S.pbs||[];S.pbg=S.pbg==null?-1:S.pbg;S.lk=S.lk||{};S.lkC=S.lkC||0;S.lkW=S.lkW||0;S.evs=S.evs||[];S.evUntil=S.evUntil||0;S.evPow=S.evPow||1;S.pns=S.pns||[];S.adk=S.adk||'';
 let bcx={u:'',cs:[]},polling=0,dgT=0,cd=null;
 function hs(t){let h=1779033703^t.length;for(let i=0;i<t.length;i++){h=Math.imul(h^t.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^h>>>16)>>>0}
 function rngS(t){let a=hs(t);return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
@@ -521,7 +522,7 @@ const PC={q:{p:400,n:'Кейс фонов',ids:[0,1,2,3,4,5,6,7,8,9],bg:'linear-
 function stageHTML(own,ava,W,H,fn,intro,av,bgi){const h=stageHTML0(own,ava,W,H,fn,intro,av),b=PB[bgi];return b?`<div class="pbg ${b.cls||''}" style="background:${b.c}">${h}</div>`:h}
 function bgPick(){return `<div class="glass card"><div class="row2"><b>Фон профиля</b><span class="mut">${S.pbs.length}/10</span></div><div class="g5" style="margin-top:10px"><div class="sw${S.pbg<0?' on':''}" style="background:#15171f" onclick="setBg(-1)"><small>нет</small></div>${PB.map((b,i)=>S.pbs.includes(i)?`<div class="sw${S.pbg==i?' on':''}" style="background:${b.c}" onclick="setBg(${i})"><small>${b.n}</small></div>`:`<div class="sw lk" style="background:${b.c}"></div>`).join('')}</div><div class="mut" style="margin-top:8px;font-size:13px">Новые фоны выпадают в «Кейсах фонов» (Магазин → Кейсы).</div></div>`}
 function setBg(i){S.pbg=i;save();render()}
-function pbPick(k){const L=lvlC(),c=PC[k],w=c.ids.map(i=>PB[i].w*(i>6?[1,1.5,2.5][L]:1)),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t,j=0;for(;j<w.length-1;j++){r-=w[j];if(r<0)break}return c.ids[j]}
+function pbPick(k){const L=lvlC(),c=PC[k],w=c.ids.map(i=>PB[i].w*(i>6?Math.max([1,1.5,2.5][L],PW()):1)),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t,j=0;for(;j<w.length-1;j++){r-=w[j];if(r<0)break}return c.ids[j]}
 function openPb(k,n){const c=PC[k];if(S.st<c.p*n)return toast('Не хватает ⭐');const ds=[];let comp=0;
  for(let j=0;j<n;j++){const i=pbPick(k),dup=S.pbs.includes(i);ds.push({i,dup});if(dup)comp+=PB[i].v;else S.pbs.push(i)}
  S.st+=comp-c.p*n;save();updBal();pbAnim(ds,k,comp)}
@@ -532,7 +533,7 @@ function pbAnim(ds,k,comp){const o=$('#cs');o.classList.add('on');const U=100,N=
   setTimeout(()=>{rs.forEach((r,i)=>$('#st'+i).children[r.WI].classList.add('hit'));
    setTimeout(()=>{mr.style.display='none';$('#cres').innerHTML=`<div class="rv" style="max-height:80vh;overflow-y:auto"><div class="g3">${ds.map(d=>`<div class="tile" style="cursor:default"><div class="sw" style="background:${PB[d.i].c};height:70px"></div><div>${PB[d.i].n}</div><div class="mut">${d.dup?'повтор +⭐ '+f(PB[d.i].v):'новый!'}</div></div>`).join('')}</div>${comp?`<div class="rt" style="margin:10px 0">Компенсация за повторы: ⭐ ${f(comp)}</div>`:''}<div class="row" style="margin-top:12px"><button class="btn go" onclick="$('#cs').classList.remove('on');go('p',1)">К профилю</button><button class="btn" onclick="$('#cs').classList.remove('on');render()">Ок</button></div></div>`},900)},6200)},1000)}
 function pcCnt(k){sheet(`<b>${PC[k].n}</b><div class="mut" style="margin:4px 0 12px">Сколько кейсов открыть сразу?</div><div class="g3">${[1,2,3,4,5].map(n=>`<button class="btn${S.st>=PC[k].p*n?' go':''}" onclick="closeSh();openPb('${k}',${n})">×${n}<br><small>⭐ ${f(PC[k].p*n)}</small></button>`).join('')}</div><button class="btn" style="width:100%;margin-top:10px" onclick="closeSh()">Отмена</button>`)}
-function pcInfo(k){const c=PC[k],L=lvlC(),w=c.ids.map(i=>PB[i].w*(i>6?[1,1.5,2.5][L]:1)),t=w.reduce((a,b)=>a+b,0);
+function pcInfo(k){const c=PC[k],L=lvlC(),w=c.ids.map(i=>PB[i].w*(i>6?Math.max([1,1.5,2.5][L],PW()):1)),t=w.reduce((a,b)=>a+b,0);
  sheet(`<b>${c.n}: что внутри</b><div class="g3" style="margin-top:10px">${c.ids.map((i,j)=>`<div class="tile" style="cursor:default"><div class="sw" style="background:${PB[i].c};height:60px"></div><div style="font-size:11px">${PB[i].n}</div><div>${(w[j]/t*100).toFixed(1)}%</div></div>`).join('')}</div><div class="mut" style="margin-top:8px;font-size:13px">Повтор фона даёт ⭐ вместо него.</div><button class="btn" style="width:100%;margin-top:12px" onclick="closeSh()">Закрыть</button>`)}
 const pcHTML=()=>`<div class="mut" style="margin:16px 0 8px">Кейсы фонов профиля</div><div class="g2c">${Object.keys(PC).map(k=>`<div class="case" style="background:${PC[k].bg}"><b style="font-size:17px">${PC[k].n}</b><div class="mut2">${PC[k].d}</div><button class="btn go" onclick="pcCnt('${k}')">Открыть · ⭐ ${PC[k].p}</button><button class="lnk" style="color:#fff" onclick="pcInfo('${k}')">Что внутри</button></div>`).join('')}</div>`;
 /* ---- магазин удачи ---- */
@@ -549,14 +550,22 @@ const plCol=()=>plOwn.length?`<div style="margin:18px 2px 8px"><b>Коллекц
 const casesHTML=()=>casesHTML0()+pcHTML();
 /* ---- события с сервера (без обновления приложения) ---- */
 async function pullEvent(){if(!DBU())return;
- try{const e=await dbGet('event');if(!e||typeof e!='object')return;const id=String(e.id||'').slice(0,40);if(!id)return;
+ try{const raw=await dbGet('event/d');if(!raw||typeof raw!='string')return;let e;try{e=JSON.parse(raw)}catch(_){return}if(!e||typeof e!='object')return;const id=String(e.id||'').slice(0,40);if(!id)return;
   const now=Date.now(),st=+e.start||0,en=+e.end||0;if((st&&now<st)||(en&&now>en))return;
-  if(+e.boostUntil>now){S.evUntil=Math.min(+e.boostUntil,now+864e5*3);save();bt()}
+  if(e.stop){if(!S.evs.includes(id)){S.evUntil=0;S.evPow=1;S.evs.push(id);if(S.evs.length>50)S.evs.shift();save();bt()}return}
+  if(+e.boostUntil>now){S.evUntil=Math.min(+e.boostUntil,now+864e5*3);S.evPow=Math.max(1,Math.min(10,+e.power||1));save();bt()}
   if(S.evs.includes(id))return;S.evs.push(id);if(S.evs.length>50)S.evs.shift();
   const stars=Math.max(0,Math.min(+e.stars||0,1e7)),bm=Math.max(0,Math.min(+e.boostMin||0,1440));
-  S.st+=stars;if(bm)S.boostUntil=Math.max(S.boostUntil,now+bm*60000);save();updBal();bt();
+  let ng='';const g=e.nft;if(g&&typeof g=='object'&&NF[+g.id]&&!NF[+g.id].lim&&CL[g.c]){S.own.push({uid:++S.uid,id:+g.id,c:g.c});ng=NF[+g.id].n+' ('+CL[g.c].n+')'}
+  S.st+=stars;if(bm)S.boostUntil=Math.max(S.boostUntil,now+bm*60000);save();updBal();bt();if(ng)render();
+  const pe=+e.boostUntil>now?Math.max(1,Math.min(10,+e.power||1)):0,pl=pe?Math.max(1,Math.round((+e.boostUntil-now)/60000)):0;
   if($('#sh').classList.contains('on')||$('#cs').classList.contains('on'))toast('🎉 '+String(e.title||'Событие').slice(0,40));
-  else sheet(`<div class="val">🎉</div><b style="display:block;text-align:center;font-size:20px">${esc(String(e.title||'Событие').slice(0,40))}</b><div class="mut" style="text-align:center;margin:8px 0 12px">${esc(String(e.text||'').slice(0,300))}</div>${stars?`<div class="val" style="font-size:22px;color:var(--gold)">+${f(stars)} ⭐</div>`:''}${bm?`<div class="mut" style="text-align:center">⚡ Удача на ${bm} мин</div>`:''}<button class="btn go" style="width:100%;margin-top:12px" onclick="closeSh()">Класс!</button>`)}catch(_){}}
+  else sheet(`<div class="val">🎉</div><b style="display:block;text-align:center;font-size:20px">${esc(String(e.title||'Событие').slice(0,40))}</b><div class="mut" style="text-align:center;margin:8px 0 12px">${esc(String(e.text||'').slice(0,300))}</div>${stars?`<div class="val" style="font-size:22px;color:var(--gold)">+${f(stars)} ⭐</div>`:''}${ng?`<div class="val" style="font-size:18px;margin-top:6px">🎁 ${esc(ng)}</div>`:''}${pe?`<div class="mut" style="text-align:center">⚡ Удача${pe>1?' ×'+pe:''} на ${pl} мин</div>`:''}${bm?`<div class="mut" style="text-align:center">⚡ Удача на ${bm} мин</div>`:''}<button class="btn go" style="width:100%;margin-top:12px" onclick="closeSh()">Класс!</button>`)}catch(_){}}
+async function pullPun(){if(!DBU()||!S.user)return;
+ try{const raw=await dbGet('punish/'+S.user+'/d');if(!raw||typeof raw!='string')return;let p;try{p=JSON.parse(raw)}catch(_){return}if(!p||typeof p!='object')return;
+  const id=String(p.id||'').slice(0,40);if(!id||S.pns.includes(id))return;S.pns.push(id);if(S.pns.length>50)S.pns.shift();
+  if(p.zero)S.st=0;save();flush();updBal();render();
+  sheet(`<div class="val">⚠️</div><b style="display:block;text-align:center;font-size:20px">Сообщение от автора</b><div class="mut" style="text-align:center;margin:8px 0 12px">${esc(String(p.msg||'').slice(0,500))}</div>${p.zero?'<div class="val" style="font-size:20px;color:#ff7b7b">Баланс ⭐ обнулён</div>':''}<button class="btn go" style="width:100%;margin-top:12px" onclick="closeSh()">Понятно</button>`)}catch(_){}}
 /* ---- апгрейдер ---- */
 let up={uid:0,t:''},urot=0,upBusy=0;
 const upCat=v=>{const a=[];NF.forEach(x=>{if(x.lim)return;for(const c in CL){const w=Math.round(x.p*CL[c].m);if(w>v*1.04&&w<=v*50)a.push({id:x.id,c,v:w})}});return a.sort((p,q)=>p.v-q.v)};
@@ -606,7 +615,7 @@ function openN(u){const o=S.own.find(z=>z.uid==u);if(!o)return;const x=NF[o.id],
 function sellN(u){const i=S.own.findIndex(z=>z.uid==u);if(i<0)return;const o=S.own[i],x=NF[o.id],v=val(o);S.own.splice(i,1);S.st+=v;if(x.lim)S.stock[o.id]=(S.stock[o.id]||0)+1;save();closeSh();render();toast('Продано +⭐ '+f(v))}
 function spin(ch){
  if(spinning)return;const a=takeBet();if(!a)return;spinning=true;
- let o=pk();{const L=lvlW();if(L&&o!=ch&&Math.random()<[0,.4,.75][L])o=pk()}const rg=[[0,180],[180,270],[270,306],[306,360]][o],ang=rg[0]+4+Math.random()*(rg[1]-rg[0]-8);
+ let o=pk();{const L=lvlW(),P=PW();if((L||P>1)&&o!=ch&&Math.random()<Math.max([0,.4,.75][L],P>1?1-1/P:0))o=pk()}const rg=[[0,180],[180,270],[270,306],[306,360]][o],ang=rg[0]+4+Math.random()*(rg[1]-rg[0]-8);
  rot=rot-rot%360+360*6+(360-ang);$('#wh').style.transform=`rotate(${rot}deg)`;
  setTimeout(()=>{spinning=false;const m=[1.25,2,5][ch];
   if(o==ch){S[bc]+=a*m;toast('Победа! +'+f(a*m)+' '+KM[bc].s)}else toast('Проигрыш −'+f(a)+' '+KM[bc].s);
@@ -634,23 +643,48 @@ function openAva(){sheet(`<b>Выбери аватар</b><div class="grid" styl
 let ex={a:'st',b:'usd'};
 function openEx(){
  const row=(w)=>`<div class="chips">${K.map(c=>`<button class="chip ${ex[w]==c.k?'on':''}" onclick="ex.${w}='${c.k}';openEx()">${c.s}</button>`).join('')}</div>`;
- sheet(`<b>Обмен</b><div class="mut" style="margin-top:4px">1 $ = 25 ⭐ · 1 ₿ = 60 ⭐ · 1 Z = 15 ⭐</div><div class="mut" style="margin-top:10px">Отдаёшь</div>${row('a')}<input id="exa" type="number" inputmode="decimal" placeholder="Сумма" oninput="exPrev()"><div class="mut" style="margin-top:10px">Получаешь</div>${row('b')}<div class="val" id="exo" style="font-size:26px;margin:8px 0">0</div><button class="btn go" style="width:100%" onclick="doEx()">Обменять</button>`)}
-let ac='st';
+ sheet(`<b>Обмен</b><div class="mut" style="margin-top:4px">1 $ = 25 ⭐ · 1 ₿ = 60 ⭐ · 1 Z = 15 ⭐</div><div class="mut" style="margin-top:10px">Отдаёшь</div>${row('a')}<input id="exa" type="number" inputmode="decimal" placeholder="Сумма" oninput="exPrev()"><div class="mut" style="margin-top:10px">Получаешь</div>${row('b')}<div class="val" id="exo" style="font-size:26px;margin:8px 0">0</div><button class="btn go" style="width:100%" onclick="doEx()">Обменять</button>${admBlock()}`)}
+let ac='st',ae={pw:2,dur:60,t:'',x:'',s:'',dm:'',nft:'',c:'g'};
 function admBlock(){
- if(!S.adm)return `<button class="btn" style="width:100%;margin-top:14px" onclick="admAsk()">🔑 Включить режим автора</button>`;
- return `<div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)"><b>Режим автора</b><div class="chips">${K.map(c=>`<button class="chip ${ac==c.k?'on':''}" onclick="ac='${c.k}';openEx()">${c.s}</button>`).join('')}</div><input id="adA" type="number" inputmode="decimal" placeholder="Сколько выдать"><div class="row"><button class="btn go" onclick="admGive()">Выдать</button><button class="btn" onclick="S.adm=0;save();openEx()">Выключить</button></div><input id="adD" placeholder="Адрес сервера игроков (https://…)" value="${esc(S.dburl||'')}" style="margin-top:10px;font-size:14px"><button class="btn" style="width:100%;margin-top:8px" onclick="S.dburl=$('#adD').value.trim();save();toast('Адрес сохранён')">Сохранить адрес</button></div>`}
-function admAsk(){sheet(`<b>Режим автора</b><div class="mut" style="margin:4px 0 10px">Введи пароль</div><input id="adP" type="password" placeholder="Пароль" autocomplete="off"><div class="row"><button class="btn" onclick="openEx()">Назад</button><button class="btn go" onclick="admOn()">Включить</button></div>`)}
-function admOn(){if($('#adP').value==='\u0000'){S.adm=1;save();openEx();toast('Режим автора включён')}else toast('Неверный пароль')}
+ if(!S.adm||!S.adk)return `<button class="btn" style="width:100%;margin-top:14px" onclick="admAsk()">🔑 Включить режим автора</button>`;
+ return `<div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)"><b>Режим автора</b><div class="row" style="margin-top:10px"><button class="btn go" onclick="admEv()">📣 Событие всем</button><button class="btn" onclick="admPun()">👤 Игроку</button></div><div class="chips">${K.map(c=>`<button class="chip ${ac==c.k?'on':''}" onclick="ac='${c.k}';openEx()">${c.s}</button>`).join('')}</div><input id="adA" type="number" inputmode="decimal" placeholder="Сколько выдать себе"><div class="row"><button class="btn go" onclick="admGive()">Выдать себе</button><button class="btn" onclick="S.adm=0;S.adk='';save();openEx()">Выключить</button></div><input id="adD" placeholder="Адрес сервера игроков (https://…)" value="${esc(S.dburl||'')}" style="margin-top:10px;font-size:14px"><button class="btn" style="width:100%;margin-top:8px" onclick="S.dburl=$('#adD').value.trim();save();toast('Адрес сохранён')">Сохранить адрес</button></div>`}
+function admAsk(){sheet(`<b>Режим автора</b><div class="mut" style="margin:4px 0 10px">Введи секретное слово (то же, что в Firebase в узле sec)</div><input id="adP" type="password" placeholder="Секретное слово" autocomplete="off"><div class="row"><button class="btn" onclick="openEx()">Назад</button><button class="btn go" onclick="admOn()">Включить</button></div>`)}
+async function admOn(){const k=$('#adP').value.trim();if(!k)return toast('Введи слово');
+ try{const r=await fetch(DBU()+'/adm.json',{method:'PUT',body:JSON.stringify({k,ts:{'.sv':'timestamp'}})});if(!r.ok)throw 0;S.adm=1;S.adk=k;save();openEx();toast('Режим автора включён')}catch(_){toast('Неверное слово или нет сети')}}
 function admGive(){const a=parseFloat($('#adA').value);if(!(a>0)||!isFinite(a))return toast('Введи сумму');S[ac]+=a;save();updBal();toast('Выдано '+f(a)+' '+KM[ac].s)}
+const adSend=d=>dbPut(d.p,{d:JSON.stringify(d.v),k:S.adk,ts:{'.sv':'timestamp'}});
+const selCss='width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:#1a1a22;color:#fff;font:700 15px system-ui,sans-serif;margin-top:6px';
+function aeRead(){const g=i=>{const e=$('#'+i);return e?e.value:''};if(!$('#eT'))return;ae.t=g('eT');ae.x=g('eX');ae.s=g('eS');ae.dm=g('eD');ae.nft=g('eN');ae.c=g('eC')||ae.c}
+function aeSet(k,v){aeRead();ae[k]=v;if(k=='dur')ae.dm='';admEv()}
+function admEv(){const NL=NF.filter(x=>!x.lim);
+ sheet(`<b>Событие для всех</b><input id="eT" placeholder="Заголовок" maxlength="40" value="${esc(ae.t)}" style="margin-top:10px"><input id="eX" placeholder="Текст (необязательно)" maxlength="300" value="${esc(ae.x)}" style="margin-top:8px;font-size:15px"><input id="eS" type="number" inputmode="numeric" placeholder="Звёзды каждому (0 — без)" value="${esc(ae.s)}" style="margin-top:8px">
+ <div class="mut" style="margin-top:12px">Удача</div><div class="chips" style="flex-wrap:wrap">${[[0,'Нет'],[1,'Обычная'],[2,'×2'],[4,'×4'],[5,'×5'],[10,'×10']].map(([v,t])=>`<button class="chip ${ae.pw==v?'on':''}" style="flex:1 1 28%" onclick="aeSet('pw',${v})">${t}</button>`).join('')}</div>
+ <div class="mut">На сколько времени</div><div class="chips" style="flex-wrap:wrap">${[[10,'10 мин'],[30,'30 мин'],[60,'1 час'],[180,'3 часа'],[720,'12 ч'],[1440,'1 день']].map(([v,t])=>`<button class="chip ${!ae.dm&&ae.dur==v?'on':''}" style="flex:1 1 28%" onclick="aeSet('dur',${v})">${t}</button>`).join('')}</div>
+ <input id="eD" type="number" inputmode="numeric" placeholder="Или свои минуты (до 4320)" value="${esc(ae.dm)}">
+ <div class="mut" style="margin-top:12px">Подарок NFT каждому (необязательно)</div><select id="eN" style="${selCss}"><option value="">Без подарка</option>${NL.map(x=>`<option value="${x.id}" ${ae.nft==x.id&&ae.nft!==''?'selected':''}>${esc(x.n)} · ⭐${f(x.p)}</option>`).join('')}</select><select id="eC" style="${selCss}">${Object.keys(CL).map(k=>`<option value="${k}" ${ae.c==k?'selected':''}>Фон: ${esc(CL[k].n)}</option>`).join('')}</select>
+ <div class="row" style="margin-top:14px"><button class="btn" onclick="openEx()">Назад</button><button class="btn go" onclick="admEvSend()">Отправить</button></div><button class="btn" style="width:100%;margin-top:8px" onclick="admEvStop()">⛔ Отключить удачу у всех</button>`)}
+async function admEvSend(){aeRead();const t=ae.t.trim().slice(0,40);if(!t)return toast('Введи заголовок');
+ const now=Date.now(),d={id:'e'+now.toString(36),title:t,text:ae.x.trim().slice(0,300)};
+ const st=Math.max(0,Math.min(Math.floor(+ae.s)||0,1e7));if(st)d.stars=st;
+ const dur=Math.max(0,Math.min(Math.floor(+ae.dm)||(+ae.dur||0),4320));
+ if(ae.pw>0&&dur>0){d.boostUntil=now+dur*60000;d.power=ae.pw}
+ if(ae.nft!==''&&NF[+ae.nft]&&!NF[+ae.nft].lim&&CL[ae.c])d.nft={id:+ae.nft,c:ae.c};
+ try{await adSend({p:'event',v:d});closeSh();toast('Событие отправлено');ae.t=ae.x=ae.s=ae.dm='';pullEvent()}catch(_){toast('Не отправлено: проверь правила Firebase и слово')}}
+async function admEvStop(){try{await adSend({p:'event',v:{id:'s'+Date.now().toString(36),stop:1}});closeSh();toast('Удача отключена у всех');pullEvent()}catch(_){toast('Не отправлено')}}
+function admPun(){sheet(`<b>Сообщение или наказание игроку</b><input id="pU" placeholder="Юзернейм без @" value="valikopo" autocapitalize="none" style="margin-top:10px"><textarea id="pM" maxlength="500" rows="4" style="width:100%;margin-top:8px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:600 15px system-ui,sans-serif;outline:none;resize:none">На твоём аккаунте обнаружена сильно подозрительная активность. Баланс ⭐ обнулён.</textarea><label style="display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:700"><input id="pZ" type="checkbox" checked style="width:22px;height:22px;flex:none"> Обнулить баланс ⭐</label><div class="mut" style="margin-top:6px">Сработает при ближайшем заходе игрока в версию 9.1 или новее, один раз.</div><div class="row" style="margin-top:14px"><button class="btn" onclick="openEx()">Назад</button><button class="btn go" onclick="admPunSend()">Отправить</button></div>`)}
+async function admPunSend(){const u=$('#pU').value.trim().toLowerCase().replace(/^@/,''),m=$('#pM').value.trim().slice(0,500),z=$('#pZ').checked;
+ if(!/^[a-z0-9_]{4,16}$/.test(u))return toast('Юзернейм указан неверно');if(!m&&!z)return toast('Введи сообщение');
+ try{if(!await dbGet('u/'+u))return toast('Игрок @'+u+' не найден');
+  await adSend({p:'punish/'+u,v:{id:'p'+Date.now().toString(36),msg:m,zero:z?1:0}});closeSh();toast('Отправлено @'+u)}catch(_){toast('Не отправлено: проверь правила Firebase и слово')}}
 function exPrev(){const a=parseFloat($('#exa').value)||0;$('#exo').textContent=f(a*KM[ex.a].v/KM[ex.b].v)+' '+KM[ex.b].s}
 function doEx(){const a=parseFloat($('#exa').value);if(!(a>0))return toast('Введи сумму');if(ex.a==ex.b)return toast('Выбери разные валюты');if(a>S[ex.a]+1e-9)return toast('Не хватает '+KM[ex.a].s);const o=a*KM[ex.a].v/KM[ex.b].v;S[ex.a]-=a;S[ex.b]+=o;save();closeSh();render();toast('Получено '+f(o)+' '+KM[ex.b].s)}
 go('p');
-const bt=()=>{const b=$('#bst'),n=Date.now(),a=[],bl=Math.max(S.boostUntil,S.evUntil||0)-n,c=S.lkC-n,w=S.lkW-n;if(bl>0)a.push('⚡ Шансы '+mmss(bl));if(c>0)a.push('🍀 Кейсы '+mmss(c));if(w>0)a.push('🎡 Колесо '+mmss(w));b.style.display=a.length?'block':'none';{const t=a.join(' · ');if(b.dataset.t!==t){b.dataset.t=t;b.textContent=t}}document.body.classList.toggle('disco',bl>0)};
+const bt=()=>{const b=$('#bst'),n=Date.now(),a=[],bl=Math.max(S.boostUntil,S.evUntil||0)-n,c=S.lkC-n,w=S.lkW-n;if(bl>0)a.push('⚡ Шансы'+(PW()>1?' ×'+PW():'')+' '+mmss(bl));if(c>0)a.push('🍀 Кейсы '+mmss(c));if(w>0)a.push('🎡 Колесо '+mmss(w));b.style.display=a.length?'block':'none';{const t=a.join(' · ');if(b.dataset.t!==t){b.dataset.t=t;b.textContent=t}}document.body.classList.toggle('disco',bl>0)};
 setInterval(()=>{bt();minerUp();if(tab=='s'&&sh2=='l'&&!$('#sh').classList.contains('on'))render()},1000);bt();
 if(!S.v3){S.v3=1;S.adm=0}
 if(!S.v9){S.v9=1;S.v8=1;S.v7=1;S.v6=1;S.v5=1;S.v4=1;S.st+=1000;S.boostUntil=Date.now()+36e5;save();updBal();bt();sheet(`<div class="val">🎉</div><div class="val" style="font-size:26px;margin:6px 0">Обновление 9.0!</div><div class="val" style="font-size:22px;color:var(--gold)">+1000 ⭐</div><div class="mut" style="text-align:center;margin:8px 0 12px">Первый час: удача на всё, кроме рынка. Новое: ⬆️ апгрейдер во вкладке «Игры», события от автора и меньше лагов.</div><button class="btn go" style="width:100%" onclick="closeSh()">Играть</button>`)}
 pullInbox();pollBattles();setInterval(pullInbox,30000);setInterval(pollBattles,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullInbox()});
 chPoll();setInterval(chPoll,6000);
-pullEvent();setInterval(pullEvent,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullEvent()});
+pullEvent();setInterval(pullEvent,45000);pullPun();setInterval(pullPun,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullEvent();pullPun()}});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
