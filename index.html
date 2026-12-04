@@ -779,7 +779,7 @@ function doEx(){const a=parseFloat($('#exa').value);if(!(a>0))return toast('Вв
 go('p');
 const bt=()=>{const b=$('#bst'),n=Date.now(),a=[],bl=Math.max(S.boostUntil,S.evUntil||0)-n,c=S.lkC-n,w=S.lkW-n;if(bl>0)a.push('⚡ Шансы'+(PW()>1?' ×'+PW():'')+' '+mmss(bl));if(c>0)a.push('🍀 Кейсы '+mmss(c));if(w>0)a.push('🎡 Колесо '+mmss(w));b.style.display=a.length?'block':'none';{const t=a.join(' · ');if(b.dataset.t!==t){b.dataset.t=t;b.textContent=t}}document.body.classList.toggle('disco',bl>0)};
 setInterval(()=>{bt();minerUp();if(tab=='s'&&sh2=='l'&&!$('#sh').classList.contains('on'))render()},1000);bt();
-if(!S.v3){S.v3=1;S.adm=0}
+if(!S.v3){S.v3=1;S.adm=0}if(!S.v93a){S.v93a=1;S.adm=0;S.adk=''}
 if(!S.v9){S.v9=1;S.v8=1;S.v7=1;S.v6=1;S.v5=1;S.v4=1;S.st+=1000;S.boostUntil=Date.now()+36e5;save();updBal();bt();sheet(`<div class="val">🎉</div><div class="val" style="font-size:26px;margin:6px 0">Обновление 9.0!</div><div class="val" style="font-size:22px;color:var(--gold)">+1000 ⭐</div><div class="mut" style="text-align:center;margin:8px 0 12px">Первый час: удача на всё, кроме рынка. Новое: ⬆️ апгрейдер во вкладке «Игры», события от автора и меньше лагов.</div><button class="btn go" style="width:100%" onclick="closeSh()">Играть</button>`)}
 pullInbox();pollBattles();setInterval(pullInbox,30000);setInterval(pollBattles,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullInbox()});
 chPoll();setInterval(chPoll,6000);
