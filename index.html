@@ -301,6 +301,10 @@ nav{bottom:calc(26px + env(safe-area-inset-bottom,0px))!important}#bst{bottom:ca
 
 .pbv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;background:#000}
 .pbg.eye .stage{position:relative;z-index:1}
+
+.mu2{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+.mu2 .t{flex:1;text-align:left;font-size:13px;color:var(--mut)}.mu2 .t b{display:block;font-size:15px;color:var(--tx)}
+.mu2 button{padding:12px 16px;border-radius:14px;font-weight:900;color:#fff;background:linear-gradient(90deg,#2fd37f,#14a96a);white-space:nowrap}.mu2 button.dis{opacity:.45}
 </style></head><body>
 <div class="gar t"></div><div class="gar b"></div><canvas id="snow"></canvas><div id="dsc"><div class="dtint"></div><div class="dbeams"></div><div class="dbw"><div class="dwire"></div><div class="dball"></div></div></div>
 <header><b>$ Z Trade 🎄</b><span class="hr"><button id="mu" class="glass" onclick="muTog()">🔊</button><button id="bal" class="glass" onclick="openEx()"></button></span></header>
@@ -329,6 +333,7 @@ NF.push(...[['Ярик · кадр 1'],['Ярик · кадр 2'],['Ярик · 
 NF.push(...[['Утёнок с лягушонком',150000],['Радужный лягушонок',5000],['Блестящий лягушонок',2500],['Тёмный лягушонок',1400],['Двуцветный лягушонок',1600],['Кольцо',700],['Золотой пакет',600],['Синий пакет',450],['Медаль',1000]].map((a,j)=>({id:23+j,n:a[0],p:a[1],lim:false,only:1,img:'nft/'+(24+j)+'.webp'})));
 NF.push({id:32,n:'Лягушонок-ниндзя',p:1e9,lim:false,only:1,img:'nft/33.webp'});
 NF.push(...[['Синий снежный лягушонок',200000],['Снежный дуэт',3000],['Розовый снежный лягушонок',15000],['Рождественский лягушонок',3500]].map((a,j)=>({id:33+j,n:a[0],p:a[1],lim:false,only:1,img:'nft/'+(34+j)+'.webp'})));
+NF.push({id:37,n:'Лоскутный лягушонок',p:5e7,lim:false,only:1,img:'nft/38.webp'},{id:38,n:'Новогодний зомби-мишка',p:100,lim:false,only:1,img:'nft/39.webp'});
 const th=x=>x.img.replace('nft/','t/');
 const CL={z:{n:'Радужный',m:6,t:'+500% к цене',bg:'linear-gradient(120deg,#ff2d95,#ff9500,#ffe600,#2bd96b,#19c3ff,#7a5cff,#ff2d95)'},b:{n:'Синий',m:.9,t:'−10% к цене',bg:'radial-gradient(circle at 30% 25%,#7ab8ff,#1f5fe0 72%)'},g:{n:'Зелёный',m:1,t:'цена без изменений',bg:'radial-gradient(circle at 30% 25%,#86eca8,#139a4d 72%)'},k:{n:'Чёрный',m:1.2,t:'+20% к цене',bg:'radial-gradient(circle at 30% 25%,#55555f,#050507 78%)'},y:{n:'Золотой',m:2,t:'+100% к цене',bg:'radial-gradient(circle at 30% 25%,#fff3a8,#e8a600 72%)'}};
 const val=o=>Math.round(NF[o.id].p*CL[o.c].m);
@@ -341,8 +346,8 @@ f:{p:2600,n:'Кейс лягушат',only:[23,24,25,26,27],inv:1,bg:'linear-gra
 t:{p:650,n:'Кейс сокровищ',only:[28,29,30,31],inv:1,bg:'linear-gradient(135deg,#06b6d4,#6366f1)',d:'кольцо, пакеты, медаль'},
 e:{p:1100,n:'Элитный кейс',only:[23,24,25,26,27,28,29,30,31],inv:1,bg:'linear-gradient(135deg,#f43f5e,#a855f7 55%,#3b82f6)',d:'все 9 новых NFT',fix:{23:.001}},
 n:{p:150,n:'Кейс ниндзя',only:[1,32],fix:{32:.0001},bg:'linear-gradient(135deg,#0ea5e9,#22c55e 60%,#facc15)',d:'зомби-мишка и лягушонок-ниндзя'}};
-const NJ=48*36e5,njLeft=()=>(S.nj0||Date.now())+NJ-Date.now(),njTxt=()=>{const m=Math.max(0,Math.floor(njLeft()/6e4));return Math.floor(m/60)+'ч '+m%60+'м'},csKeys=()=>Object.keys(CS).filter(k=>k!='n'||njLeft()>0);
-Object.assign(CS,{s1:{p:750,n:'Снежный кейс · синий',only:[0,2,6,7,8,9,10,11,14,15,18,33],fix:{33:.001},bg:'linear-gradient(135deg,#2f6fe0,#7ec8ff)',d:'NFT среднего класса и синий лягушонок за 200 000 ⭐ (0,1%)'},s2:{p:150,n:'Снежный кейс · дуэт',only:[1,3,4,5,34],fix:{34:.001},bg:'linear-gradient(135deg,#8b4cf0,#ff7a1a)',d:'дешёвые NFT и снежный дуэт за 3 000 ⭐ (0,1%)'},s3:{p:250,n:'Снежный кейс · розовый',only:[1,3,4,5,7,9,18,35],fix:{35:.001},bg:'linear-gradient(135deg,#ff6fa5,#59c94f)',d:'NFT начального класса и розовый лягушонок за 15 000 ⭐ (0,1%)'},s4:{p:300,n:'Снежный кейс · красный',only:[3,4,5,7,10,14,36],fix:{36:.001},bg:'linear-gradient(135deg,#c2102f,#1fae4b)',d:'NFT начального класса и рождественский лягушонок за 3 500 ⭐ (0,1%)'}});
+const NJ=48*36e5,njLeft=()=>(S.nj0||Date.now())+NJ-Date.now(),njTxt=()=>{const m=Math.max(0,Math.floor(njLeft()/6e4));return Math.floor(m/60)+'ч '+m%60+'м'},LCD=15*864e5,lcLeft=()=>(S.lc0||Date.now())+LCD-Date.now(),lcTxt=()=>{const m=Math.max(0,Math.floor(lcLeft()/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?d+'д '+h+'ч':h+'ч '+m%60+'м'},csKeys=()=>Object.keys(CS).filter(k=>(k!='n'||njLeft()>0)&&(k!='l'||lcLeft()>0));
+Object.assign(CS,{s1:{p:750,n:'Снежный кейс · синий',only:[0,2,6,7,8,9,10,11,14,15,18,33],fix:{33:.001},bg:'linear-gradient(135deg,#2f6fe0,#7ec8ff)',d:'NFT среднего класса и синий лягушонок за 200 000 ⭐ (0,1%)'},s2:{p:150,n:'Снежный кейс · дуэт',only:[1,3,4,5,34],fix:{34:.001},bg:'linear-gradient(135deg,#8b4cf0,#ff7a1a)',d:'дешёвые NFT и снежный дуэт за 3 000 ⭐ (0,1%)'},s3:{p:250,n:'Снежный кейс · розовый',only:[1,3,4,5,7,9,18,35],fix:{35:.001},bg:'linear-gradient(135deg,#ff6fa5,#59c94f)',d:'NFT начального класса и розовый лягушонок за 15 000 ⭐ (0,1%)'},s4:{p:300,n:'Снежный кейс · красный',only:[3,4,5,7,10,14,36],fix:{36:.001},bg:'linear-gradient(135deg,#c2102f,#1fae4b)',d:'NFT начального класса и рождественский лягушонок за 3 500 ⭐ (0,1%)'},l:{p:150,n:'Лоскутный кейс',only:[38,37],fix:{37:.0001},bg:'linear-gradient(135deg,#7c3aed,#ef4444 45%,#22c55e)',d:'новогодний зомби-мишка и лоскутный лягушонок за 50 000 000 ⭐ (0,01%)'}});
 const pk=()=>{const r=Math.random()*100;return r<50?0:r<75?1:r<85?2:3};
 function roll(){const L=lvlC(),P=PW();if(Math.random()*100<Math.max([.5,1,3][L],.5*P))return 'z';const r=Math.random()*100,u=Math.min(1,(P-1)/9);let T=[[65,90,97.5],[45,77,91],[30,60,85]][L];if(P>1)T=T.map((v,i)=>v+([10,35,65][i]-v)*u);return r<T[0]?'b':r<T[1]?'g':r<T[2]?'k':'y'}
 
@@ -423,11 +428,13 @@ function dailyGet(){const k=stk();if(!k.can)return;const n=k.n+1,r=dayRew(n);S.s
 function dailyHTML(){const k=stk(),m=new Date();m.setHours(24,0,0,0);const h=Math.max(1,Math.ceil((m-Date.now())/36e5));
  return `<div class="glass card fire"><div class="row2"><div><b>🔥 Огонёк: ${k.n} ${dd(k.n)}</b><div class="mut">${k.can?`Подарок на сегодня: ⭐ ${dayRew(k.n+1)}. Заходи каждый день: пропустишь день, и огонёк погаснет.`:'Подарок сегодня забран. Возвращайся завтра, чтобы огонёк не погас.'}</div>${k.can&&k.n?`<div class="mut">Осталось около ${h} ч</div>`:''}</div>${k.can?`<button class="btn go" style="flex:none;padding:12px 16px" onclick="dailyGet()">Забрать</button>`:'<span style="font-size:32px">✅</span>'}</div></div>`}
 /* ---- шахта ---- */
-const EN=25,RG=8000;
-function enNow(){const t=Date.now(),g=Math.floor((t-S.enT)/RG);if(g>0){S.en=Math.min(EN,S.en+g);S.enT=S.en>=EN?t:S.enT+g*RG}return S.en}
-function mine(){if(enNow()<1)return toast('Энергия закончилась, чуть-чуть подожди');if(S.en>=EN)S.enT=Date.now();S.en--;S.st+=Math.max(boosted()?2:1,PW());save();updBal();minerUp()}
-function minerUp(){const b=$('#enb');if(!b)return;const e=enNow();b.style.width=e/EN*100+'%';$('#ent').textContent=`Энергия ${e}/${EN}`+(e<EN?` · +1 через ${Math.max(1,Math.ceil((S.enT+RG-Date.now())/1000))} с`:'')}
-const minerHTML=()=>`<div class="glass card" style="text-align:center"><b>Шахта</b><div class="mut">Бесплатная игра для тех, у кого кончились звёзды: тапай по кристаллу, 1 ⭐ за тап. Энергия восстанавливается сама.</div><button class="ore" onclick="mine()">💎</button><div class="bar"><i id="enb"></i></div><div class="mut" id="ent"></div></div>`;
+const RG=8000,ENM=()=>25+5*(S.me||0),mpCost=l=>Math.round(100*Math.pow(3.5,l)),mineGain=()=>Math.max(boosted()?2:1,PW())+(S.mp||0);
+function enNow(){const t=Date.now(),g=Math.floor((t-S.enT)/RG);if(g>0){S.en=Math.min(ENM(),S.en+g);S.enT=S.en>=ENM()?t:S.enT+g*RG}return S.en}
+function mine(){if(enNow()<1)return toast('Энергия закончилась, чуть-чуть подожди');if(S.en>=ENM())S.enT=Date.now();S.en--;S.st+=mineGain();save();updBal();minerUp()}
+function minerUp(){const b=$('#enb');if(!b)return;const e=enNow();b.style.width=e/ENM()*100+'%';$('#ent').textContent=`Энергия ${e}/${ENM()}`+(e<ENM()?` · +1 через ${Math.max(1,Math.ceil((S.enT+RG-Date.now())/1000))} с`:'')}
+function mineUp(t){const k=t=='p'?'mp':'me',c=mpCost(S[k]||0);if(S.st<c)return toast('Не хватает ⭐ '+f(c-S.st));S.st-=c;S[k]=(S[k]||0)+1;if(t=='e')S.en=Math.min(ENM(),S.en+5);save();updBal();render();toast('Прокачано!')}
+const minerHTML=()=>{const lp=S.mp||0,le=S.me||0,cp=mpCost(lp),ce=mpCost(le);return `<div class="glass card" style="text-align:center"><b>Шахта</b><div class="mut">Тапай по кристаллу: <b>${mineGain()} ⭐</b> за тап. Энергия восстанавливается сама.</div><button class="ore" onclick="mine()">💎</button><div class="bar"><i id="enb"></i></div><div class="mut" id="ent"></div></div>
+<div class="glass card"><b>Прокачка шахты</b><div class="mu2"><div class="t"><b>💎 Звёзд за клик</b>Уровень ${lp} · сейчас ${1+lp} ⭐ → ${2+lp} ⭐</div><button class="${S.st<cp?'dis':''}" onclick="mineUp('p')">⭐ ${f(cp)}</button></div><div class="mu2"><div class="t"><b>⚡ Количество кликов</b>Уровень ${le} · сейчас ${ENM()} → ${ENM()+5}</div><button class="${S.st<ce?'dis':''}" onclick="mineUp('e')">⭐ ${f(ce)}</button></div><div class="mut" style="font-size:12px;margin-top:6px">Каждая следующая прокачка дороже на 250%.</div></div>`};
 /* ---- кейсы ---- */
 function odds(){const ex=Math.max(.15,Math.min(boosted()?.75:1,PW()>1?1-.085*PW():1)),w=NF.map(x=>x.only||(x.lim&&!S.stock[x.id])?0:1/Math.pow(x.p,ex)),t=w.reduce((a,b)=>a+b,0);return w.map(v=>v/t)}
 const TIER=p=>p<150?'#8a93a6':p<300?'#4b8bff':p<600?'#a855f7':p<1000?'#ff4d5e':'#ffc53d';
@@ -437,8 +444,8 @@ function pick(k){const cs=CS[k];let i,c;
  if(cs.only){const w=pw(k);const fx=cs.fix||{};let fa=Math.random();for(const id in fx){if(fa<fx[id])return [+id,roll()];fa-=fx[id]}for(const id in fx)w[id]=0;const t=w.reduce((a,b)=>a+b,0);if(!t)return null;let r=Math.random()*t;for(i=0;i<w.length-1;i++){r-=w[i];if(r<0)break}c=roll()}
  else{const pr=odds();let r=Math.random();for(i=0;i<pr.length-1;i++){r-=pr[i];if(r<0)break}c=Math.random()<Math.max([.005,.01,.03][lvlC()],.005*PW())?'z':k}
  return [i,c]}
-function cntSheet(k){if(k=='n'&&njLeft()<=0)return toast('Кейс ниндзя уже пропал');sheet(`<b>${CS[k].n}</b>${k=='n'?`<div class="njw" style="margin-top:8px">⚠️ Этот кейс пропадёт через ${njTxt()}</div>`:''}<div class="mut" style="margin:4px 0 12px">Сколько кейсов открыть сразу?</div><div class="g3">${[1,2,3,4,5].map(n=>`<button class="btn${S.st>=CS[k].p*n?' go':''}" onclick="closeSh();openCase('${k}',${n})">×${n}<br><small>⭐ ${f(CS[k].p*n)}</small></button>`).join('')}</div><button class="btn" style="width:100%;margin-top:10px" onclick="closeSh()">Отмена</button>`)}
-function openCase(k,n){n=n||1;const cs=CS[k];if(k=='n'&&njLeft()<=0)return toast('Кейс ниндзя уже пропал');if(S.st<cs.p*n)return toast('Не хватает ⭐');
+function cntSheet(k){if(k=='n'&&njLeft()<=0)return toast('Кейс ниндзя уже пропал');if(k=='l'&&lcLeft()<=0)return toast('Лоскутный кейс уже пропал');sheet(`<b>${CS[k].n}</b>${k=='n'?`<div class="njw" style="margin-top:8px">⚠️ Этот кейс пропадёт через ${njTxt()}</div>`:k=='l'?`<div class="njw" style="margin-top:8px">⚠️ Этот кейс пропадёт через ${lcTxt()}</div>`:''}<div class="mut" style="margin:4px 0 12px">Сколько кейсов открыть сразу?</div><div class="g3">${[1,2,3,4,5].map(n=>`<button class="btn${S.st>=CS[k].p*n?' go':''}" onclick="closeSh();openCase('${k}',${n})">×${n}<br><small>⭐ ${f(CS[k].p*n)}</small></button>`).join('')}</div><button class="btn" style="width:100%;margin-top:10px" onclick="closeSh()">Отмена</button>`)}
+function openCase(k,n){n=n||1;const cs=CS[k];if(k=='n'&&njLeft()<=0)return toast('Кейс ниндзя уже пропал');if(k=='l'&&lcLeft()<=0)return toast('Лоскутный кейс уже пропал');if(S.st<cs.p*n)return toast('Не хватает ⭐');
  const got=[];for(let j=0;j<n;j++){const d=pick(k);if(!d)break;if(NF[d[0]].lim)S.stock[d[0]]--;got.push({uid:++S.uid,id:d[0],c:d[1]})}
  if(!got.length)return toast('Лимит закончился');
  S.st-=cs.p*got.length;got.forEach(o=>S.own.push(o));save();updBal();
@@ -468,8 +475,8 @@ function caseAnim(x,c,k,u){
 }
 function caseInfo(k){const o=CS[k].only,pr=o?(()=>{const w=pw(k),fx=CS[k].fix||{};for(const i in fx)w[i]=0;const t=w.reduce((a,b)=>a+b,0),m=1-Object.values(fx).reduce((a,b)=>a+b,0);return w.map((v,i)=>fx[i]!=null?fx[i]:(t?v/t*m:0))})():odds();
  sheet(`<b>${CS[k].n}: что внутри</b><div class="mut" style="margin:2px 0 10px">${o?'Фон каждой NFT выпадает случайно':'Чем дороже NFT, тем реже она выпадает'}</div><div class="g3">${NF.map((x,i)=>pr[i]>0?`<div class="tile" style="cursor:default"><img src="${th(x)}" style="background:${o?'#2a2d3a':CL[k].bg}"><div>${(pr[i]*100).toFixed(pr[i]<.01?2:1)}%</div></div>`:'').join('')}</div><button class="btn" style="width:100%;margin-top:12px" onclick="closeSh()">Закрыть</button>`)}
-const casesHTML0=()=>`<div class="mut" style="margin-bottom:10px">Шансы смотри в «Что внутри» до открытия. После выпадения NFT можно сразу продать.</div><div class="g2c">${csKeys().map(k=>`<div class="case" style="background:${cbg(k)}${k=='j'?';grid-column:1/-1':''}"><b style="font-size:17px">${CS[k].n}</b><div class="mut2">${CS[k].only?CS[k].d:'все NFT, фон: '+CL[k].n+', '+CL[k].t}</div>${k=='n'?`<div class="njw">⏳ Пропадёт через <b class="njt">${njTxt()}</b></div>`:''}<button class="btn go" onclick="cntSheet('${k}')">Открыть · ⭐ ${CS[k].p}</button><button class="lnk" style="color:#fff" onclick="caseInfo('${k}')">Что внутри</button></div>`).join('')}</div>`;
-const NSX=[23,32,33,34,35,36];let nsq='',nsf='all',nss='def';
+const casesHTML0=()=>`<div class="mut" style="margin-bottom:10px">Шансы смотри в «Что внутри» до открытия. После выпадения NFT можно сразу продать.</div><div class="g2c">${csKeys().map(k=>`<div class="case" style="background:${cbg(k)}${k=='j'?';grid-column:1/-1':''}"><b style="font-size:17px">${CS[k].n}</b><div class="mut2">${CS[k].only?CS[k].d:'все NFT, фон: '+CL[k].n+', '+CL[k].t}</div>${k=='n'?`<div class="njw">⏳ Пропадёт через <b class="njt">${njTxt()}</b></div>`:k=='l'?`<div class="njw">⏳ Пропадёт через <b class="njt" data-k="l">${lcTxt()}</b></div>`:''}<button class="btn go" onclick="cntSheet('${k}')">Открыть · ⭐ ${CS[k].p}</button><button class="lnk" style="color:#fff" onclick="caseInfo('${k}')">Что внутри</button></div>`).join('')}</div>`;
+const NSX=[23,32,33,34,35,36,37,38];let nsq='',nsf='all',nss='def';
 const NSR=p=>p<150?['Обычный','#8a93a6']:p<500?['Необычный','#4b8bff']:p<1000?['Редкий','#a855f7']:p<3000?['Эпический','#ff4d5e']:['Легендарный','#ffc53d'];
 const nsAll=()=>NF.filter(x=>!NSX.includes(x.id));
 function nsCard(x){const l=S.stock[x.id],r=NSR(x.p),out=x.lim&&!l;
@@ -526,7 +533,7 @@ async function pullInbox(){
     if($('#sh').classList.contains('on'))toast('🎁 Тебе прислали подарок');else sheet(`<div class="val">🎁</div><b style="display:block;text-align:center">Тебе прислали подарки</b><div class="mut" style="margin:6px 0 12px;text-align:center">${m}</div><button class="btn go" style="width:100%" onclick="closeSh()">Спасибо!</button>`)}}}}
  catch(_){}pulling=0}
 /* ---- батлы кейсов ---- */
-S.bt=S.bt||[];S.pos=S.pos||{};S.fr=S.fr||[];S.fo=S.fo||[];S.fq=S.fq||[];S.seen=S.seen||{};S.pbs=S.pbs||[];S.pbg=S.pbg==null?-1:S.pbg;S.lk=S.lk||{};S.lkC=S.lkC||0;S.lkW=S.lkW||0;S.evs=S.evs||[];S.evUntil=S.evUntil||0;S.evPow=S.evPow||1;S.mute=S.mute||0;const FXB={usd:25,btc:60,z:15};S.fxp=S.fxp||{};S.fxs=S.fxs||{};S.fxl=S.fxl||{};K.forEach(c=>{if(FXB[c.k]&&S.fxp[c.k]>0)c.v=S.fxp[c.k]});S.cp=S.cp||null;S.cpl=S.cpl||0;S.nj0=S.nj0||Date.now();S.njW=S.njW||0;S.uph=S.uph||[];S.ufast=S.ufast||0;S.pns=S.pns||[];S.adk=S.adk||'';
+S.bt=S.bt||[];S.pos=S.pos||{};S.fr=S.fr||[];S.fo=S.fo||[];S.fq=S.fq||[];S.seen=S.seen||{};S.pbs=S.pbs||[];S.pbg=S.pbg==null?-1:S.pbg;S.lk=S.lk||{};S.lkC=S.lkC||0;S.lkW=S.lkW||0;S.evs=S.evs||[];S.evUntil=S.evUntil||0;S.evPow=S.evPow||1;S.mute=S.mute||0;const FXB={usd:25,btc:60,z:15};S.fxp=S.fxp||{};S.fxs=S.fxs||{};S.fxl=S.fxl||{};K.forEach(c=>{if(FXB[c.k]&&S.fxp[c.k]>0)c.v=S.fxp[c.k]});S.cp=S.cp||null;S.cpl=S.cpl||0;S.nj0=S.nj0||Date.now();S.lc0=S.lc0||Date.now();S.mp=S.mp||0;S.me=S.me||0;S.njW=S.njW||0;S.uph=S.uph||[];S.ufast=S.ufast||0;S.pns=S.pns||[];S.adk=S.adk||'';
 let bcx={u:'',cs:[]},polling=0,dgT=0,cd=null;
 function hs(t){let h=1779033703^t.length;for(let i=0;i<t.length;i++){h=Math.imul(h^t.charCodeAt(i),3432918353);h=h<<13|h>>>19}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^h>>>16)>>>0}
 function rngS(t){let a=hs(t);return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
@@ -816,17 +823,17 @@ function spin(ch){
   if(o==ch){S[bc]+=a*m;toast('Победа! +'+f(a*m)+' '+KM[bc].s)}else toast('Проигрыш −'+f(a)+' '+KM[bc].s);
   save();updBal();render()},4200)}
 /* ---- рынок: медленный случайный график (удача не влияет) ---- */
-const MK={tk:800,cn:5,vis:70,dr:-.00001,fee:.001};
+const MK={tk:800,cn:5,vis:70,dr:.00003,fee:.0005};
 const rn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
 const fp=(v,d=2)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fm=v=>{const a=Math.abs(v);return a>=1000?Math.round(a).toLocaleString('ru'):a>=10?a.toFixed(1):a.toFixed(2)};
-function mkHist(p0,n){const a=[];let q=1000*(.96+Math.random()*.08),sg=.0012;const t=Date.now()-n*MK.cn*MK.tk;
- for(let i=0;i<n;i++){const o=q;let hi=q,lo=q;for(let k=0;k<MK.cn;k++){sg=Math.min(.0024,Math.max(.0005,sg*(1+(Math.random()-.5)*.1)));q*=1+rn()*sg+MK.dr;hi=Math.max(hi,q);lo=Math.min(lo,q)}a.push({o,h:hi,l:lo,c:q,t:t+i*MK.cn*MK.tk,i})}
+function mkHist(p0,n){const a=[];let q=1000*(.96+Math.random()*.08),sg=.0016;const t=Date.now()-n*MK.cn*MK.tk;
+ for(let i=0;i<n;i++){const o=q;let hi=q,lo=q;for(let k=0;k<MK.cn;k++){sg=Math.min(.0032,Math.max(.0007,sg*(1+(Math.random()-.5)*.1)));q*=1+rn()*sg+MK.dr;hi=Math.max(hi,q);lo=Math.min(lo,q)}a.push({o,h:hi,l:lo,c:q,t:t+i*MK.cn*MK.tk,i})}
  const k=p0/q;a.forEach(c=>{c.o*=k;c.h*=k;c.l*=k;c.c*=k});return a}
-function mkStart(){clearInterval(cg.id);const p0=S.cpl>0?S.cpl:1000;cg={on:1,p:p0,k:0,sg:.0012,h:mkHist(p0,120),cnt:120,tick:0};
+function mkStart(){clearInterval(cg.id);const p0=S.cpl>0?S.cpl:1000;cg={on:1,p:p0,k:0,sg:.0016,h:mkHist(p0,120),cnt:120,tick:0};
  cg.h.push({o:p0,h:p0,l:p0,c:p0,t:Date.now(),i:cg.cnt++});cg.id=setInterval(mkTick,MK.tk);render()}
 function mkStop(){if(S.cp)return toast('Сначала закрой позицию');clearInterval(cg.id);cg={on:0};S.cpl=0;save();render()}
-function mkTick(){const c=cg.h[cg.h.length-1];cg.sg=Math.min(.0024,Math.max(.0005,cg.sg*(1+(Math.random()-.5)*.1)));cg.p*=1+rn()*cg.sg+MK.dr;
+function mkTick(){const c=cg.h[cg.h.length-1];cg.sg=Math.min(.0032,Math.max(.0007,cg.sg*(1+(Math.random()-.5)*.1)));cg.p*=1+rn()*cg.sg+MK.dr;
  c.c=cg.p;c.h=Math.max(c.h,cg.p);c.l=Math.min(c.l,cg.p);
  if(++cg.k>=MK.cn){cg.k=0;cg.h.push({o:cg.p,h:cg.p,l:cg.p,c:cg.p,t:Date.now(),i:cg.cnt++});if(cg.h.length>300)cg.h.shift()}
  const p=S.cp;if(p&&p.stop!=null&&cg.p<=p.stop){mkClose(p.stop,1);return}
@@ -889,7 +896,7 @@ function openEx(){
  sheet(`<b>Обмен</b><div style="margin:6px 0 4px">${FXK.map(c=>`<div class="fxr" onclick="fxSheet('${c}')"><i class="fxi s">${KM[c].s}</i><span>${KM[c].n}</span><b>⭐ ${f(KM[c].v)}</b><span class="fxc" id="fxr_${c}"></span><span class="mut">›</span></div>`).join('')}</div><div class="mut" style="margin-top:2px;font-size:12px">Нажми на валюту, чтобы увидеть график. Комиссия 0,3%.</div><div class="mut" style="margin-top:10px">Отдаёшь</div>${row('a')}<input id="exa" type="number" inputmode="decimal" placeholder="Сумма" oninput="exPrev()"><div class="mut" style="margin-top:10px">Получаешь</div>${row('b')}<div class="val" id="exo" style="font-size:26px;margin:8px 0">0</div><button class="btn go" style="width:100%" onclick="doEx()">Обменять</button>${admBlock()}`);fxRows()}
 let ac='st',ae={pw:2,dur:60,t:'',x:'',s:'',dm:'',nft:'',c:'g',one:0,u:''};
 function admBlock(){
- if(!S.adm||!S.adk)return `<button class="btn" style="width:100%;margin-top:14px" onclick="admAsk()">🔑 Включить режим автора</button><div class="mut" style="text-align:center;margin-top:8px;font-size:12px">версия 9.9</div>`;
+ if(!S.adm||!S.adk)return `<button class="btn" style="width:100%;margin-top:14px" onclick="admAsk()">🔑 Включить режим автора</button><div class="mut" style="text-align:center;margin-top:8px;font-size:12px">версия 9.10</div>`;
  return `<div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)"><b>Режим автора</b><div class="row" style="margin-top:10px"><button class="btn go" onclick="admEv()">📣 Событие всем</button><button class="btn" onclick="admPun()">👤 Игроку</button></div><div class="chips">${K.map(c=>`<button class="chip ${ac==c.k?'on':''}" onclick="ac='${c.k}';openEx()">${c.s}</button>`).join('')}</div><input id="adA" type="number" inputmode="decimal" placeholder="Сколько выдать себе"><div class="row"><button class="btn go" onclick="admGive()">Выдать себе</button><button class="btn" onclick="S.adm=0;S.adk='';save();openEx()">Выключить</button></div><input id="adD" placeholder="Адрес сервера игроков (https://…)" value="${esc(S.dburl||'')}" style="margin-top:10px;font-size:14px"><button class="btn" style="width:100%;margin-top:8px" onclick="S.dburl=$('#adD').value.trim();save();toast('Адрес сохранён')">Сохранить адрес</button></div>`}
 function admAsk(){sheet(`<b>Режим автора</b><div class="mut" style="margin:4px 0 10px">Введи секретное слово (то же, что в Firebase в узле sec)</div><input id="adP" type="password" placeholder="Секретное слово" autocomplete="off"><div class="row"><button class="btn" onclick="openEx()">Назад</button><button class="btn go" onclick="admOn()">Включить</button></div>`)}
 async function admOn(){const k=$('#adP').value.trim();if(!k)return toast('Введи слово');
@@ -982,7 +989,7 @@ if(!S.v9){S.v9=1;S.v8=1;S.v7=1;S.v6=1;S.v5=1;S.v4=1;S.st+=1000;S.boostUntil=Date
 pullInbox();pollBattles();setInterval(pullInbox,30000);setInterval(pollBattles,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullInbox()});
 chPoll();setInterval(chPoll,6000);
 pullEvent();setInterval(pullEvent,45000);pullPun();setInterval(pullPun,45000);pullMusic();setInterval(pullMusic,20000);fxSync();setInterval(fxSync,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullEvent();pullPun();pullMusic();fxSync()}});muBtn();snowInit();mig98();if(S.cp)mkStart();
-setInterval(()=>{document.querySelectorAll('.njt').forEach(e=>e.textContent=njTxt());if(njLeft()<=0&&tab=='s'&&sh2=='c')render()},20000);
+setInterval(()=>{document.querySelectorAll('.njt').forEach(e=>e.textContent=e.dataset.k=='l'?lcTxt():njTxt());if((njLeft()<=0||lcLeft()<=0)&&tab=='s'&&sh2=='c')render()},20000);
 const njN=setInterval(()=>{if(S.njW||njLeft()<=0){clearInterval(njN);return}if(!$('#sh').classList.contains('on')&&!$('#cs').classList.contains('on')){S.njW=1;save();sheet(`<div class="val">⏳</div><b style="display:block;text-align:center;font-size:20px">Кейс ниндзя скоро пропадёт</b><div class="mut" style="text-align:center;margin:8px 0 12px">Он будет доступен ещё 2 дня, потом исчезнет из магазина. Внутри зомби-мишка и редкий лягушонок-ниндзя.</div><button class="btn go" style="width:100%" onclick="closeSh();go('s');sh2='c';render()">К кейсам</button><button class="btn" style="width:100%;margin-top:8px" onclick="closeSh()">Понятно</button>`)}},3000);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
