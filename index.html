@@ -408,20 +408,33 @@ nav{bottom:calc(26px + env(safe-area-inset-bottom,0px))!important}#bst{bottom:ca
 .pfi img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px}.pfi b{display:block;color:#2fd37f;font-size:12px}.pfi small{color:#9aa4bd}
 .pchs{display:flex;gap:10px;margin:8px 0;flex-wrap:wrap}.pchs .pc{flex:1 1 28%;border-radius:16px;background:rgba(255,255,255,.07);padding:8px 4px;text-align:center;font-weight:800;font-size:12px;border:2px solid transparent}.pchs .pc .pav{margin:0 auto 4px;width:60px;height:60px}
 .pdim{opacity:.55}
+
+/* ---- жидкое стекло, сундук, лидеры ---- */
+nav{background:rgba(26,32,52,.5)!important;border:0!important;--glass-accent:#4f8dff}
+.chestc{display:block;width:min(70vw,290px);height:min(70vw,290px);margin:8vh auto 0;filter:drop-shadow(0 16px 22px rgba(0,0,0,.55))}
+.chestc.shk{animation:chsh .42s ease-in-out infinite}
+@keyframes chsh{0%,100%{transform:rotate(-3.5deg) translateX(-4px)}50%{transform:rotate(3.5deg) translateX(4px)}}
+.lbb{position:absolute;left:10px;top:10px;z-index:6;padding:9px 14px;border-radius:999px;background:linear-gradient(180deg,rgba(20,28,55,.92),rgba(10,16,36,.92));border:1px solid rgba(120,190,255,.75);color:#bfe0ff;font-weight:800;font-size:13px;box-shadow:0 0 14px rgba(90,160,255,.3)}
+.lbr{display:flex;align-items:center;gap:8px;padding:9px 6px;border-top:1px solid rgba(255,255,255,.08);cursor:pointer}
+.lbr.me{background:rgba(61,139,255,.16);border-radius:12px}
+.lbn{width:30px;text-align:center;font-size:17px;flex:none}.lba{font-size:26px;width:34px;text-align:center;flex:none}
+.lbt{flex:1;min-width:0}.lbt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbt small{color:var(--mut)}
+.lbv{font-size:14px;white-space:nowrap;flex:none}
 </style></head><body>
 <div class="gar t"></div><div class="gar b"></div><canvas id="snow"></canvas><div id="adv"></div><div id="pet"></div><div id="pm"></div><div id="petw" style="display:none;position:fixed;inset:0;z-index:66"></div><div id="dsc"><i class="dl l1"></i><i class="dl l2"></i><i class="dl l3"></i><i class="dl l4"></i><i class="dp" style="left:84%;top:47%;--x:1px;--y:65px;--t:7s;--d:-7s"></i><i class="dp" style="left:36%;top:21%;--x:-50px;--y:-42px;--t:9s;--d:-7s"></i><i class="dp" style="left:36%;top:63%;--x:49px;--y:-44px;--t:11s;--d:-3s"></i><i class="dp" style="left:6%;top:42%;--x:14px;--y:1px;--t:8s;--d:-6s"></i><i class="dp" style="left:25%;top:24%;--x:-55px;--y:43px;--t:8s;--d:-2s"></i><i class="dp" style="left:5%;top:15%;--x:-37px;--y:-15px;--t:8s;--d:-2s"></i><i class="dp" style="left:42%;top:55%;--x:-40px;--y:68px;--t:12s;--d:-3s"></i><i class="dp" style="left:28%;top:40%;--x:8px;--y:6px;--t:7s;--d:-5s"></i><div class="dbw"><div class="dwire"></div><canvas id="dcv" width="192" height="192"></canvas></div></div>
 <header><b>$ Z Trade 🎄</b><span class="hr"><button id="mu" class="glass" onclick="muTog()">🔊</button><button id="bal" class="glass" onclick="openEx()"></button></span></header>
 <div id="bst"></div><main id="v"></main>
-<nav id="nav" class="glass"><div id="tabs">
+<nav id="nav" data-glass="tabs"><div id="tabs">
 <button data-t="p"><span>👤</span>Профиль</button>
 <button data-t="s"><span>🛍️</span>Магазин</button>
 <button data-t="c"><span>📈</span>Рынок</button>
 <button data-t="w"><span>🎮</span>Игры</button>
 <button data-t="u"><span>🔎</span>Игроки</button>
 <button data-t="h"><span>💬</span>Чаты</button>
-</div><div id="ind"><div class="cl" id="cl"></div></div></nav>
+</div></nav>
 <div id="sh" onclick="if(event.target==this)closeSh()"><div id="shw"><div class="gs t"></div><div class="glass" id="shb"></div><div class="gs b"></div></div></div>
 <div id="cs"></div><div id="nt"></div><div id="toast" class="glass"></div>
+<script src="lg.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const K=[{k:'st',s:'⭐',n:'Звёзды',v:1},{k:'usd',s:'$',n:'Доллары',v:25},{k:'btc',s:'₿',n:'Биткоин',v:60},{k:'z',s:'Z',n:'zcoin',v:15}];
@@ -465,24 +478,11 @@ function mig98(){if(S.v98)return;S.v98=1;
  const t=setInterval(()=>{if($('#sh').classList.contains('on')||$('#cs').classList.contains('on'))return;clearInterval(t);
   sheet(`<div class="val">🔄</div><b style="display:block;text-align:center;font-size:20px">Обновление баланса</b><div class="mut" style="text-align:center;margin:8px 0 12px">${cut?`Твой баланс был ⭐ ${f(Math.round(was))} (с валютами), теперь у тебя ⭐ 10 000.`:`Твой баланс не изменился, у тебя меньше ⭐ 10 000.`}${n?`<br><br>🔒 Подарки, выбитые до обновления (${n} шт.), остаются у тебя, но их нельзя продать и подарить. Новые подарки продаются как раньше.`:''}</div><button class="btn go" style="width:100%" onclick="closeSh()">Понятно</button>`)},2500)}
 function updBal(){$('#bal').innerHTML=K.map(c=>c.k=='st'?`<span>${c.s} ${f(S[c.k])}</span>`:`<span data-c="${c.k}" onclick="event.stopPropagation();fxSheet('${c.k}')">${c.s} ${f(S[c.k])}</span>`).join('')}
-const NV=['p','s','c','w','u','h'],nav=$('#nav'),tabs=$('#tabs'),ind=$('#ind'),cl=$('#cl');let mt,dr=null;
-cl.innerHTML=tabs.innerHTML;
-const tw=()=>tabs.offsetWidth/NV.length,sx=i=>i*tw()+4;
-function put(x,m,i){ind.style.transform=`translateX(${x}px) scale(${m?1.3:.97},${m?1.42:.9})`;cl.style.transform=`translateX(${-x}px)`;[...cl.children].forEach((b,j)=>b.classList.toggle('on',j==i))}
-function go(t,pop){
- tab=t;const i=NV.indexOf(t),x=sx(i);
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
- ind.style.width=(tw()-8)+'px';cl.style.width=tabs.offsetWidth+'px';clearTimeout(mt);
- if(pop){nav.classList.add('m');put(x,1,i);mt=setTimeout(()=>{nav.classList.remove('m');put(x,0,i)},520)}else{nav.classList.remove('m');put(x,0,i)}
- render();
-}
-const ci=e=>Math.max(0,Math.min(NV.length-1,Math.floor((e.clientX-tabs.getBoundingClientRect().left)/tw())));
-tabs.addEventListener('pointerdown',e=>{dr={x:e.clientX,m:0};clearTimeout(mt);nav.classList.add('m');put(sx(ci(e)),1,ci(e))});
-addEventListener('pointermove',e=>{if(!dr)return;if(!dr.m&&Math.abs(e.clientX-dr.x)>6){dr.m=1;nav.classList.add('d')}
- if(dr.m){const w=tw();put(Math.max(4,Math.min(tabs.offsetWidth-w+4,e.clientX-tabs.getBoundingClientRect().left-w/2)),1,ci(e))}});
-addEventListener('pointerup',e=>{if(!dr)return;dr=null;nav.classList.remove('d');go(NV[ci(e)],1)});
-addEventListener('pointercancel',()=>{if(dr){dr=null;nav.classList.remove('d','m');go(tab)}});
-let lw=innerWidth,H0=innerHeight;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;H0=innerHeight;go(tab)}H0=Math.max(H0,innerHeight);nav.style.display=innerHeight<H0*.75?'none':''});
+const NV=['p','s','c','w','u','h'],nav=$('#nav'),tabs=$('#tabs');let lgG=null;
+function go(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.t==t;b.classList.toggle('on',on);b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false')});render()}
+function lgInit(){try{if(window.LiquidGlass){lgG=LiquidGlass.glass.get(nav)||LiquidGlass.glass(nav,{type:'tabs'});nav.addEventListener('glass:change',e=>{const t=NV[e.detail.index];if(t&&t!==tab)go(t)})}}catch(_){}}
+tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t!==tab)go(b.dataset.t)}));
+let lw=innerWidth,H0=innerHeight;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;H0=innerHeight;render()}H0=Math.max(H0,innerHeight);nav.style.display=innerHeight<H0*.75?'none':''});
 function chips(){return `<div class="chips">${K.map(c=>`<button class="chip ${c.k==bc?'on':''}" onclick="bc='${c.k}';render()">${c.s}</button>`).join('')}</div>`}
 function amtBox(){return `<input id="am" type="number" inputmode="decimal" placeholder="Сумма" min="0"><div class="row">${[.25,.5,1].map(x=>`<button class="btn" onclick="$('#am').value=Math.floor(S[bc]*${x}*100)/100">${x==1?'Всё':x*100+'%'}</button>`).join('')}</div>`}
 function takeBet(){const a=parseFloat($('#am').value);if(!(a>0)){toast('Введи сумму');return 0}if(a>S[bc]+1e-9){toast('Не хватает '+KM[bc].s);return 0}S[bc]-=a;save();updBal();return a}
@@ -497,7 +497,7 @@ const seg=(cur,k,a)=>`<div class="seg glass">${a.map(x=>`<button class="${cur==x
 const DBU=()=>(S.dburl||DB_URL).replace(/\/$/,'');
 async function dbGet(p){const r=await fetch(DBU()+'/'+p+'.json');if(!r.ok)throw 0;return r.json()}
 async function dbPut(p,d){const r=await fetch(DBU()+'/'+p+'.json',{method:'PUT',body:JSON.stringify(d)});if(!r.ok)throw 0}
-const pay=()=>({nick:S.nick,ava:S.ava,own:S.own.map(o=>[o.id,o.c]),w:Math.round(worth()),s:stk().n,bg:S.pbg,dev:S.dev});
+const pay=()=>({nick:S.nick,ava:S.ava,own:S.own.map(o=>[o.id,o.c]),w:Math.round(worth()),cv:Math.round(S.own.reduce((a,o)=>a+val(o),0)),st:Math.round(S.st),s:stk().n,bg:S.pbg,dev:S.dev});
 const pushNow=()=>dbPut('u/'+S.user,pay());
 function sync(){clearTimeout(pt);if(S.user&&DBU())pt=setTimeout(()=>pushNow().catch(()=>{}),2500)}
 function editProf(){sheet(`<b>Профиль</b><div class="mut" style="margin:10px 0 4px">Ник (любой, до 14 символов)</div><input id="pn1" maxlength="14" value="${esc(S.nick)}"><div class="mut" style="margin:10px 0 4px">Юзернейм (уникальный: a–z, 0–9, _; 4–16 символов)</div><input id="pu1" maxlength="16" autocapitalize="none" autocomplete="off" value="${esc(S.user)}">${DBU()?'':'<div class="mut" style="margin-top:8px">Сервер игроков не подключён: уникальность и поиск заработают после подключения.</div>'}<div class="row"><button class="btn" onclick="closeSh()">Отмена</button><button class="btn go" onclick="saveProf()">Сохранить</button></div>`)}
@@ -557,11 +557,11 @@ function reelCards(x,c,k){const cs=CS[k],pool=cs.only?cs.only.map(i=>NF[i]):NF.f
  for(let i=0;i<N;i++){const it=i==WI?x:pool[Math.floor(Math.random()*pool.length)],cc=i==WI?c:(cs.only?ks[Math.floor(Math.random()*4)]:c);a.push(`<div class="rc" style="background:${CL[cc].bg}"><img src="${th(it)}"><s style="background:${TIER(it.p)}"></s></div>`)}
  return{h:a.join(''),WI,N}}
 function multiRes(got,k){const o=$('#cs');o.classList.add('on');const tot=got.reduce((a,x)=>a+val(x),0),U=100,rs=got.map(g=>reelCards(NF[g.id],g.c,k));
- o.innerHTML=`<div class="cs-t"><b>Открытие кейсов</b><span>${CS[k].n} ×${got.length}</span></div><div class="crate" id="crate" style="background:${cbg(k)}">📦</div><div id="mr" style="width:100%;margin-top:14px;display:none">${rs.map((r,i)=>`<div class="reel" style="height:118px;margin-bottom:6px"><div class="strip" id="st${i}" style="width:${r.N*U}px">${r.h}</div><i class="mk"></i></div>`).join('')}</div><div id="cres"></div>`;
- setTimeout(()=>{$('#crate').style.display='none';const mr=$('#mr');mr.style.display='block';
+ o.innerHTML=`<div class="cs-t"><b>Открытие кейсов</b><span>${CS[k].n} ×${got.length}</span></div>${chestHTML()}<div id="mr" style="width:100%;margin-top:14px;display:none">${rs.map((r,i)=>`<div class="reel" style="height:118px;margin-bottom:6px"><div class="strip" id="st${i}" style="width:${r.N*U}px">${r.h}</div><i class="mk"></i></div>`).join('')}</div><div id="cres"></div>`;
+ chestPlay();setTimeout(()=>{{const cr=$('#crate');if(cr)cr.style.display='none'}const mr=$('#mr');mr.style.display='block';
   rs.forEach((r,i)=>{const st=$('#st'+i);st.style.transform='translateX(0)';st.getBoundingClientRect();st.style.transition='transform 6.4s cubic-bezier(.1,.78,.14,1)';st.style.transform=`translateX(${-(r.WI*U+U/2+(Math.random()-.5)*60)+mr.clientWidth/2}px)`});
   setTimeout(()=>{rs.forEach((r,i)=>$('#st'+i).children[r.WI].classList.add('hit'));
-   setTimeout(()=>{mr.style.display='none';$('#cres').innerHTML=`<div class="rv" style="max-height:80vh;overflow-y:auto"><div class="g3">${got.map(x=>`<div class="tile" style="cursor:default"><img src="${th(NF[x.id])}" style="background:${CL[x.c].bg}"><div>${NF[x.id].n}</div><div>⭐ ${f(val(x))}</div></div>`).join('')}</div><div class="rt" style="margin:12px 0">Всего: ⭐ ${f(tot)}</div><div class="row"><button class="btn go" onclick="$('#cs').classList.remove('on');go('p',1)">В профиль</button><button class="btn" onclick="$('#cs').classList.remove('on');sellMany([${got.map(x=>x.uid)}])">Продать всё ⭐ ${f(tot)}</button></div></div>`},900)},6600)},1000)}
+   setTimeout(()=>{mr.style.display='none';$('#cres').innerHTML=`<div class="rv" style="max-height:80vh;overflow-y:auto"><div class="g3">${got.map(x=>`<div class="tile" style="cursor:default"><img src="${th(NF[x.id])}" style="background:${CL[x.c].bg}"><div>${NF[x.id].n}</div><div>⭐ ${f(val(x))}</div></div>`).join('')}</div><div class="rt" style="margin:12px 0">Всего: ⭐ ${f(tot)}</div><div class="row"><button class="btn go" onclick="$('#cs').classList.remove('on');go('p',1)">В профиль</button><button class="btn" onclick="$('#cs').classList.remove('on');sellMany([${got.map(x=>x.uid)}])">Продать всё ⭐ ${f(tot)}</button></div></div>`},900)},6600)},2100)}
 function sellMany(us){let t=0,sk=0;us.forEach(u=>{const i=S.own.findIndex(z=>z.uid==u);if(i<0)return;const o=S.own[i];if(o.lk){sk++;return}t+=val(o);if(NF[o.id].lim)S.stock[o.id]=(S.stock[o.id]||0)+1;S.own.splice(i,1)});
  if(!t&&sk)return toast('🔒 Эти подарки нельзя продать');S.st+=t;save();render();toast('Продано +⭐ '+f(t)+(sk?' · 🔒 осталось '+sk:''))}
 function caseAnim(x,c,k,u){
@@ -569,12 +569,12 @@ function caseAnim(x,c,k,u){
  for(let i=0;i<N;i++){const it=i==WI?x:pool[Math.floor(Math.random()*pool.length)],cc=i==WI?c:(cs.only?ks[Math.floor(Math.random()*4)]:c);
   cards.push(`<div class="rc" style="background:${CL[cc].bg}"><img src="${th(it)}"><s style="background:${TIER(it.p)}"></s></div>`)}
  const o=$('#cs');o.classList.add('on');
- o.innerHTML=`<div class="cs-t"><b>Открытие кейса</b><span>${cs.n}</span></div><div class="crate" id="crate" style="background:${cbg(k)}">📦</div><div class="reelw" id="reelw" style="opacity:0"><div class="reel"><div class="strip" id="strip" style="width:${N*U}px">${cards.join('')}</div><i class="mk"></i></div></div><div id="cres"></div>`;
+ o.innerHTML=`<div class="cs-t"><b>Открытие кейса</b><span>${cs.n}</span></div>${chestHTML()}<div class="reelw" id="reelw" style="opacity:0"><div class="reel"><div class="strip" id="strip" style="width:${N*U}px">${cards.join('')}</div><i class="mk"></i></div></div><div id="cres"></div>`;
  function result(){$('#reelw').style.display='none';const v=Math.round(x.p*CL[c].m);
   $('#cres').innerHTML=`<div class="rv"><div class="rl" style="background:${TIER(x.p)}"></div><b class="rn">${x.n}</b><div class="mut">${cs.n}</div><div class="pv rot" style="background:${CL[c].bg}"><img src="${x.img}"></div><div class="rt">${CL[c].n} фон: ${CL[c].t}</div><div class="mut">Цена NFT ⭐ ${f(v)}</div><div class="row" style="margin-top:16px"><button class="btn go" onclick="$('#cs').classList.remove('on');go('p',1)">В профиль</button><button class="btn" onclick="$('#cs').classList.remove('on');sellN(${u})">Продать ⭐ ${f(v)}</button></div></div>`}
- setTimeout(()=>{$('#crate').style.display='none';const rw=$('#reelw');rw.style.opacity=1;const st=$('#strip'),tx=-(WI*U+U/2+(Math.random()-.5)*60)+rw.clientWidth/2;
+ chestPlay();setTimeout(()=>{{const cr=$('#crate');if(cr)cr.style.display='none'}const rw=$('#reelw');rw.style.opacity=1;const st=$('#strip'),tx=-(WI*U+U/2+(Math.random()-.5)*60)+rw.clientWidth/2;
   st.style.transform='translateX(0)';st.getBoundingClientRect();st.style.transition='transform 6.4s cubic-bezier(.1,.78,.14,1)';st.style.transform=`translateX(${tx}px)`;
-  setTimeout(()=>{st.children[WI].classList.add('hit');setTimeout(result,900)},6600)},1300);
+  setTimeout(()=>{st.children[WI].classList.add('hit');setTimeout(result,900)},6600)},2100);
 }
 function caseInfo(k){const o=CS[k].only,pr=o?(()=>{const w=pw(k),fx=CS[k].fix||{};for(const i in fx)w[i]=0;const t=w.reduce((a,b)=>a+b,0),m=1-Object.values(fx).reduce((a,b)=>a+b,0);return w.map((v,i)=>fx[i]!=null?fx[i]:(t?v/t*m:0))})():odds();
  sheet(`<b>${CS[k].n}: что внутри</b><div class="mut" style="margin:2px 0 10px">${o?'Фон каждой NFT выпадает случайно':'Чем дороже NFT, тем реже она выпадает'}</div><div class="g3">${NF.map((x,i)=>pr[i]>0?`<div class="tile" style="cursor:default"><img src="${th(x)}" style="background:${o?'#2a2d3a':CL[k].bg}"><div>${(pr[i]*100).toFixed(pr[i]<.01?2:1)}%</div></div>`:'').join('')}</div><button class="btn" style="width:100%;margin-top:12px" onclick="closeSh()">Закрыть</button>`)}
@@ -785,11 +785,11 @@ function openPb(k,n){const c=PC[k];if(S.st<c.p*n)return toast('Не хватае
  S.st+=comp-c.p*n;save();updBal();pbAnim(ds,k,comp)}
 const rq=k=>{const q=PC[k].ids.filter(i=>!PB[i].secret);return q[Math.floor(Math.random()*q.length)]};
 function pbAnim(ds,k,comp){const o=$('#cs');o.classList.add('on');const U=100,N=46,rs=ds.map(d=>{const WI=34+Math.floor(Math.random()*6),a=[];for(let i=0;i<N;i++){const b=PB[i==WI?d.i:rq(k)];a.push(`<div class="rc" style="background:${b.c}"><b style="font-size:11px;text-shadow:0 1px 3px #000;color:#fff;text-align:center">${b.n}</b></div>`)}return{h:a.join(''),WI}});
- o.innerHTML=`<div class="cs-t"><b>Открытие кейса</b><span>${PC[k].n} ×${ds.length}</span></div><div class="crate" id="crate" style="background:${PC[k].bg}">🖼️</div><div id="mr" style="width:100%;margin-top:14px;display:none">${rs.map((r,i)=>`<div class="reel" style="height:118px;margin-bottom:6px"><div class="strip" id="st${i}" style="width:${N*U}px">${r.h}</div><i class="mk"></i></div>`).join('')}</div><div id="cres"></div>`;
- setTimeout(()=>{$('#crate').style.display='none';const mr=$('#mr');mr.style.display='block';
+ o.innerHTML=`<div class="cs-t"><b>Открытие кейса</b><span>${PC[k].n} ×${ds.length}</span></div>${chestHTML()}<div id="mr" style="width:100%;margin-top:14px;display:none">${rs.map((r,i)=>`<div class="reel" style="height:118px;margin-bottom:6px"><div class="strip" id="st${i}" style="width:${N*U}px">${r.h}</div><i class="mk"></i></div>`).join('')}</div><div id="cres"></div>`;
+ chestPlay();setTimeout(()=>{{const cr=$('#crate');if(cr)cr.style.display='none'}const mr=$('#mr');mr.style.display='block';
   rs.forEach((r,i)=>{const st=$('#st'+i);st.style.transform='translateX(0)';st.getBoundingClientRect();st.style.transition='transform 6s cubic-bezier(.1,.78,.14,1)';st.style.transform=`translateX(${-(r.WI*U+U/2+(Math.random()-.5)*60)+mr.clientWidth/2}px)`});
   setTimeout(()=>{rs.forEach((r,i)=>$('#st'+i).children[r.WI].classList.add('hit'));
-   setTimeout(()=>{mr.style.display='none';$('#cres').innerHTML=`<div class="rv" style="max-height:80vh;overflow-y:auto"><div class="g3">${ds.map(d=>`<div class="tile" style="cursor:default"><div class="sw" style="background:${PB[d.i].c};height:70px"></div><div>${PB[d.i].n}</div><div class="mut">${PB[d.i].secret?'🤫 секретный! ':''}${d.dup?'повтор +⭐ '+f(PB[d.i].v):'новый!'}</div></div>`).join('')}</div>${comp?`<div class="rt" style="margin:10px 0">Компенсация за повторы: ⭐ ${f(comp)}</div>`:''}<div class="row" style="margin-top:12px"><button class="btn go" onclick="$('#cs').classList.remove('on');go('p',1)">К профилю</button><button class="btn" onclick="$('#cs').classList.remove('on');render()">Ок</button></div></div>`},900)},6200)},1000)}
+   setTimeout(()=>{mr.style.display='none';$('#cres').innerHTML=`<div class="rv" style="max-height:80vh;overflow-y:auto"><div class="g3">${ds.map(d=>`<div class="tile" style="cursor:default"><div class="sw" style="background:${PB[d.i].c};height:70px"></div><div>${PB[d.i].n}</div><div class="mut">${PB[d.i].secret?'🤫 секретный! ':''}${d.dup?'повтор +⭐ '+f(PB[d.i].v):'новый!'}</div></div>`).join('')}</div>${comp?`<div class="rt" style="margin:10px 0">Компенсация за повторы: ⭐ ${f(comp)}</div>`:''}<div class="row" style="margin-top:12px"><button class="btn go" onclick="$('#cs').classList.remove('on');go('p',1)">К профилю</button><button class="btn" onclick="$('#cs').classList.remove('on');render()">Ок</button></div></div>`},900)},6200)},2100)}
 function pcCnt(k){sheet(`<b>${PC[k].n}</b><div class="mut" style="margin:4px 0 12px">Сколько кейсов открыть сразу?</div><div class="g3">${[1,2,3,4,5].map(n=>`<button class="btn${S.st>=PC[k].p*n?' go':''}" onclick="closeSh();openPb('${k}',${n})">×${n}<br><small>⭐ ${f(PC[k].p*n)}</small></button>`).join('')}</div><button class="btn" style="width:100%;margin-top:10px" onclick="closeSh()">Отмена</button>`)}
 function pcInfo(k){const c=PC[k],L=lvlC(),m=Math.max([1,1.5,2.5][L],PW()),pn=c.ids.includes(10)?.005*m:0,ps=c.ids.includes(11)?.001*m:0,ids=c.ids.filter(i=>i<10),w=ids.map(i=>PB[i].w*(i>6?m:1)),t=w.reduce((a,b)=>a+b,0),rest=1-pn-ps,pc=i=>i==10?(pn*100).toFixed(1):(w[ids.indexOf(i)]/t*rest*100).toFixed(1);
  sheet(`<b>${c.n}: что внутри</b><div class="g3" style="margin-top:10px">${c.ids.filter(i=>!PB[i].secret).map(i=>`<div class="tile" style="cursor:default"><div class="sw" style="background:${PB[i].c};height:60px"></div><div style="font-size:11px">${PB[i].n}</div><div>${pc(i)}%</div></div>`).join('')}</div><div class="mut" style="margin-top:8px;font-size:13px">Повтор фона даёт ⭐ вместо него.</div><button class="btn" style="width:100%;margin-top:12px" onclick="closeSh()">Закрыть</button>`)}
@@ -862,7 +862,7 @@ function coinFlip(){if(cBusy)return;const side=S.ks||'h',a=takeBet();if(!a)retur
 function coinResume(){if(S.kp)coinEnd()}
 /* ---- питомцы ---- */
 const PETS={rabbit:{n:'Зайка',sp:'rabbit',a:1,e:'🐰'},shiba:{n:'Сиба',sp:'dog',a:1,e:'🐶'},cat:{n:'Котост',sp:'cat',a:0,e:'🐱'}},PET_DEC=100/(30*36e5),PSZ=92,PCASE=100000,PDUP=50000;
-const PIMG={};let pSel=0,pdr=null,pT={x:0,y:0},pP={x:0,y:0},pStr=0,pAng=0,pRaf=0,pSayT=0;
+const PIMG={};let pLF=-1,pLS=-1,pLK='',pSel=0,pdr=null,pT={x:0,y:0},pP={x:0,y:0},pStr=0,pAng=0,pRaf=0,pSayT=0;
 function petImg(sp,st){const f=sp=='cat'?'cat':sp+st;if(!PIMG[f]){const i=new Image();i.src='pets/'+f+'.webp';PIMG[f]=i}return PIMG[f]}
 const petBg=(k,st)=>{const sp=PETS[k].sp;return sp=='cat'?`background:url(pets/cat.webp) ${st*50}% 0/300% 100%`:`background:url(pets/${sp}${st}.webp) 0 0/600% 400%`};
 const petSat=()=>{const p=S.pet;if(!p||p.dead)return 0;return Math.max(0,p.sat-(Date.now()-p.t)*PET_DEC)};
@@ -875,9 +875,9 @@ function petPos(){const p=S.pet,W=innerWidth,H=innerHeight;return {x:Math.min(W-
 function petPlace(x,y,st,ang){const el=$('#pet');if(!el)return;el.style.transform=`translate(${x-PSZ/2}px,${y-PSZ/2}px)`;const sc=[1,1.07,1.15][petStage()];$('#pet .pw').style.transform=`rotate(${ang}rad) scale(${sc*(1+st)},${sc*(1-st*.45)}) rotate(${-ang}rad)`}
 function petInit(){const el=$('#pet');if(!el)return;if(!S.pet){el.classList.remove('on');return}
  if(!el.firstChild)el.innerHTML='<div class="psh"></div><div class="pw"><canvas id="pcv" width="160" height="160"></canvas></div><div class="psay" id="psay"></div>';
- el.classList.add('on');el.classList.toggle('dead',!!S.pet.dead);const c=petPos();pP.x=c.x;pP.y=c.y;petPlace(c.x,c.y,0,0);petDraw()}
+ el.classList.add('on');el.classList.toggle('dead',!!S.pet.dead);pLF=-1;pLS=-1;pLK='';const c=petPos();pP.x=c.x;pP.y=c.y;petPlace(c.x,c.y,0,0);petDraw()}
 function petDraw(){const p=S.pet,c=$('#pcv');if(!p||!c||document.hidden)return;const P=PETS[p.k],st=petStage(),im=petImg(P.sp,st);if(!im.complete)return;const x=c.getContext('2d');x.clearRect(0,0,160,160);
- if(P.sp=='cat')x.drawImage(im,st*160,0,160,160,0,0,160,160);else{const f=p.dead?0:Math.floor(Date.now()/83)%24;x.drawImage(im,(f%6)*160,Math.floor(f/6)*160,160,160,0,0,160,160)}}
+ if(P.sp=='cat'){if(pLS===st&&pLK===p.k)return;pLS=st;pLK=p.k;x.drawImage(im,st*160,0,160,160,0,0,160,160)}else{const ph=Date.now()%10000,f=p.dead?0:(ph<1992?Math.floor(ph/83):0);if(f===pLF&&st===pLS&&p.k===pLK)return;pLF=f;pLS=st;pLK=p.k;x.drawImage(im,(f%6)*160,Math.floor(f/6)*160,160,160,0,0,160,160)}}
 function petSay(t,ms){const e=$('#psay');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(pSayT);pSayT=setTimeout(()=>e.classList.remove('on'),ms||3200)}
 function petSync(){const p=S.pet;if(!p||p.dead)return;if(petSat()<=0){p.dead=1;save();flush();const el=$('#pet');if(el)el.classList.add('dead');petDraw();
   if($('#sh').classList.contains('on'))toast('😢 Питомец умер от голода');else sheet(`<div class="val">😢</div><b style="display:block;text-align:center;font-size:20px">${PETS[p.k].n} умер</b><div class="mut" style="text-align:center;margin:8px 0 12px">Его не кормили слишком долго. Нажми на питомца, чтобы выбрать другого из своих питомцев.</div><button class="btn go" style="width:100%" onclick="closeSh()">Понятно</button>`)}}
@@ -916,9 +916,32 @@ function petCaseOpen(){if(S.st<PCASE)return toast('Не хватает ⭐ '+f(P
  if(dup)S.st+=PDUP;else S.pets.push(k);let act=0;if(!dup&&(!S.pet||S.pet.dead)){petNew(k);act=1}save();flush();updBal();petReveal(k,dup,act)}
 function petReveal(k,dup,act){const cols=['#ffd666','#fff3b0','#ff8a3d','#ff4d7a','#6ec8ff','#7ee2a6','#c79bff'],cf=Array.from({length:60},()=>{const a=Math.random()*6.283,rr=90+Math.random()*260;return `<i style="--w:${5+Math.round(Math.random()*6)}px;--c:${cols[Math.floor(Math.random()*cols.length)]};--x:${Math.round(Math.cos(a)*rr)}px;--y:${Math.round(Math.sin(a)*rr+80)}px;--r:${Math.round(Math.random()*900-450)}deg;--dl:${(Math.random()*.25).toFixed(2)}s"></i>`}).join('');
  const w=$('#petw');w.style.display='block';w.innerHTML=advDefs;const o=document.createElement('div');o.id='advr';o.className='s0';
- o.innerHTML=`<div class="rv-bg"></div><div class="rv-rays"></div><svg class="rv-box" viewBox="0 0 120 120"><g class="base"><rect x="22" y="58" width="76" height="50" rx="5" fill="url(#adgd)"/><rect x="22" y="58" width="76" height="50" rx="5" fill="url(#adq)"/><rect x="54" y="58" width="12" height="50" fill="url(#adgr)"/></g><g class="lid"><rect x="16" y="44" width="88" height="18" rx="5" fill="url(#adgl)"/><rect x="54" y="44" width="12" height="18" fill="url(#adgr)"/><path d="M60 42C48 10 22 16 31 31c4 8 20 8 29 11zM60 42C72 10 98 16 89 31c-4 8-20 8-29 11z" fill="url(#adgr)"/><circle cx="60" cy="42" r="7" fill="url(#adgr)"/></g></svg><div class="rv-cf">${cf}</div><div class="rv-card"><div class="rv-d">КЕЙС ПИТОМЦЕВ</div><div class="rv-nf" style="background:rgba(255,255,255,.07);--gl:#ffb02099"><div style="width:92%;height:92%;${petBg(k,0)};background-repeat:no-repeat"></div></div><div class="rv-t">${PETS[k].e} ${PETS[k].n}</div><div class="rv-s">${dup?'Такой питомец уже есть: +⭐ '+f(PDUP):act?'Теперь он живёт на твоём экране! Не забывай его кормить NFT.':'Питомец добавлен в коллекцию. Сменить живого можно, когда он умрёт.'}</div><button class="btn go" onclick="petRevDone()">Отлично!</button></div>`;
- w.appendChild(o);const go=c=>{if(o.isConnected)o.className=c},t1=setTimeout(()=>go('s1'),950),t2=setTimeout(()=>go('s2'),1650);o.querySelector('.rv-bg').onclick=()=>{clearTimeout(t1);clearTimeout(t2);go('s1');setTimeout(()=>go('s2'),250)}}
+ o.innerHTML=`<div class="rv-bg"></div><div class="rv-rays"></div><canvas class="rv-box chestc shk" id="pcrate" width="256" height="256"></canvas><div class="rv-cf">${cf}</div><div class="rv-card"><div class="rv-d">КЕЙС ПИТОМЦЕВ</div><div class="rv-nf" style="background:rgba(255,255,255,.07);--gl:#ffb02099"><div style="width:92%;height:92%;${petBg(k,0)};background-repeat:no-repeat"></div></div><div class="rv-t">${PETS[k].e} ${PETS[k].n}</div><div class="rv-s">${dup?'Такой питомец уже есть: +⭐ '+f(PDUP):act?'Теперь он живёт на твоём экране! Не забывай его кормить NFT.':'Питомец добавлен в коллекцию. Сменить живого можно, когда он умрёт.'}</div><button class="btn go" onclick="petRevDone()">Отлично!</button></div>`;
+ w.appendChild(o);chestPlay('pcrate',800);const go=c=>{if(o.isConnected)o.className=c},t1=setTimeout(()=>go('s1'),800),t2=setTimeout(()=>go('s2'),2000);o.querySelector('.rv-bg').onclick=()=>{clearTimeout(t1);clearTimeout(t2);go('s1');setTimeout(()=>go('s2'),250)}}
 function petRevDone(){const w=$('#petw');w.innerHTML='';w.style.display='none';petInit();if(tab=='s')render()}
+/* ---- сундук ---- */
+let cheIm=null;
+const chestImg=()=>{if(!cheIm){cheIm=new Image();cheIm.src='g3d/chest.webp'}return cheIm};
+const chestHTML=id=>{chestImg();return `<canvas class="chestc shk" id="${id||'crate'}" width="256" height="256"></canvas>`};
+function chestPlay(id,delay){const c=$('#'+(id||'crate'));if(!c)return;const im=chestImg(),x=c.getContext('2d'),SH=delay==null?800:delay,OP=1000,t0=performance.now();
+ (function st(t){if(!c.isConnected)return;const el=t-t0;let f=0;if(el>SH){f=Math.min(23,Math.floor((el-SH)/OP*24));c.classList.remove('shk')}
+  if(im.complete){x.clearRect(0,0,256,256);x.drawImage(im,(f%6)*256,Math.floor(f/6)*256,256,256,0,0,256,256)}
+  if(el<SH+OP+300)requestAnimationFrame(st)})(t0)}
+/* ---- таблица лидеров ---- */
+let lbk='w',lbRaw={};
+const LBT={w:'Общий',cv:'Коллекция',st:'Баланс'},LBD={w:'NFT, звёзды и все валюты вместе',cv:'Стоимость всех NFT игрока',st:'Звёзды на балансе'};
+const lbCol=o=>(o||[]).reduce((a,x)=>NF[x[0]]&&CL[x[1]]?a+Math.round(NF[x[0]].p*CL[x[1]].m):a,0);
+const lbVal=(d,k)=>k=='w'?(+d.w||0):k=='cv'?(d.cv!=null?(+d.cv||0):lbCol(d.own)):(d.st!=null?(+d.st||0):0);
+const lbMine=k=>k=='w'?Math.round(worth()):k=='cv'?Math.round(S.own.reduce((a,o)=>a+val(o),0)):Math.round(S.st);
+async function lbFetch(k){let o=null;try{const r=await fetch(DBU()+'/u.json?orderBy='+encodeURIComponent('"'+k+'"')+'&limitToLast=40');if(r.ok)o=await r.json()}catch(_){}
+ if(!o){try{o=await dbGet('u')}catch(_){}}return o||{}}
+function lbOpen(k){if(k)lbk=k;sheet(`<b>🏆 Список лидеров</b><div class="chips" style="flex-wrap:wrap;margin-top:8px">${Object.keys(LBT).map(x=>`<button class="chip ${lbk==x?'on':''}" style="flex:1 1 28%" onclick="lbOpen('${x}')">${LBT[x]}</button>`).join('')}</div><div class="mut" style="margin:2px 0 8px;font-size:12px">${LBD[lbk]}</div><div id="lbl" style="max-height:52vh;overflow-y:auto"><div class="mut" style="text-align:center;padding:24px 0">Загрузка…</div></div><div id="lbm" class="mut" style="margin-top:8px;font-size:13px"></div><button class="btn" style="width:100%;margin-top:10px" onclick="closeSh()">Закрыть</button>`);lbLoad(lbk)}
+async function lbLoad(k){const o=await lbFetch(k),box=$('#lbl');if(lbk!==k||!box)return;lbRaw=o;
+ const rows=Object.entries(o).filter(([u,d])=>d&&typeof d=='object').map(([u,d])=>({u,n:String(d.nick||u).slice(0,16),a:AV.includes(d.ava)?d.ava:'😎',v:lbVal(d,k)})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v).slice(0,30);
+ box.innerHTML=rows.length?rows.map((r,i)=>`<div class="lbr${r.u==S.user?' me':''}" onclick="lbShow('${esc(r.u)}')"><b class="lbn">${['🥇','🥈','🥉'][i]||i+1}</b><span class="lba">${r.a}</span><div class="lbt"><b>${esc(r.n)}</b><small>@${esc(r.u)}</small></div><b class="lbv">⭐ ${f(Math.round(r.v))}</b></div>`).join(''):'<div class="mut" style="text-align:center;padding:24px 0">Пока никого нет в списке</div>';
+ const me=rows.findIndex(r=>r.u==S.user),m=$('#lbm');if(m)m.innerHTML=me>=0?`Твоё место: <b style="color:#fff">${me+1}</b> · ⭐ ${f(rows[me].v)}`:`Твоё значение: <b style="color:#fff">⭐ ${f(lbMine(k))}</b> (в топ-30 пока не вошёл)`}
+function lbShow(u){const d=lbRaw[u];if(d){closeSh();showPlayer(u,d)}}
+const lbBtn=()=>`<button class="lbb" onclick="lbOpen()">🏆 Лидеры</button>`;
 /* ---- музыка и снег ---- */
 const MT={bg:'music/bg.mp3',tacos:'music/tacos.mp3',mel:'music/mel.mp3'},AUD={};let mev='',mgest=0;
 const muWant=()=>S.mute?'':(mev&&MT[mev]?mev:'bg');
@@ -1028,7 +1051,7 @@ function render(){
  updBal();const v=$('#v');
  if(tab=='p'){
   const W=Math.min(innerWidth,520)-32,n=S.own.length;
-  v.innerHTML=`<div style="position:relative">${stageHTML(S.own,S.ava,W,400,'openN',introDone,'openAva()',S.pbg)}${advBtn()}</div>`+`<div class="who"><b>${esc(S.nick)}</b><div class="mut">${S.user?'@'+esc(S.user):'юзернейм не задан'}</div><button class="lnk" onclick="editProf()">Изменить ник и юзернейм</button></div>${dailyHTML()}${bgPick()}<div class="grid">${K.map(c=>`<div class="glass card" style="margin:0;text-align:center"><div class="mut">${c.n}</div><b style="font-size:22px">${c.s} ${f(S[c.k])}</b></div>`).join('')}</div>${n?`<div style="margin:18px 2px 8px"><b>Коллекция (${n})</b> <span class="mut">· ⭐ ${f(S.own.reduce((a,o)=>a+val(o),0))}</span><button class="lnk" style="float:right;color:#ff7b7b" onclick="sellAllAsk()">Продать всё</button></div><div class="g3" id="col">${S.own.map(o=>`<div class="tile glass" data-u="${o.uid}" onclick="if(Date.now()-dgT>300)openN(${o.uid})"><img src="${th(NF[o.id])}" loading="lazy" decoding="async" style="background:${CL[o.c].bg}"><div>⭐ ${f(val(o))}</div>${o.lk?'<span class="lkb">🔒</span>':''}</div>`).join('')}</div>`:'<div class="mut" style="text-align:center;margin-top:14px">Купи NFT или открой кейс, и они закружатся вокруг аватара</div>'}`;
+  v.innerHTML=`<div style="position:relative">${stageHTML(S.own,S.ava,W,400,'openN',introDone,'openAva()',S.pbg)}${lbBtn()}${advBtn()}</div>`+`<div class="who"><b>${esc(S.nick)}</b><div class="mut">${S.user?'@'+esc(S.user):'юзернейм не задан'}</div><button class="lnk" onclick="editProf()">Изменить ник и юзернейм</button></div>${dailyHTML()}${bgPick()}<div class="grid">${K.map(c=>`<div class="glass card" style="margin:0;text-align:center"><div class="mut">${c.n}</div><b style="font-size:22px">${c.s} ${f(S[c.k])}</b></div>`).join('')}</div>${n?`<div style="margin:18px 2px 8px"><b>Коллекция (${n})</b> <span class="mut">· ⭐ ${f(S.own.reduce((a,o)=>a+val(o),0))}</span><button class="lnk" style="float:right;color:#ff7b7b" onclick="sellAllAsk()">Продать всё</button></div><div class="g3" id="col">${S.own.map(o=>`<div class="tile glass" data-u="${o.uid}" onclick="if(Date.now()-dgT>300)openN(${o.uid})"><img src="${th(NF[o.id])}" loading="lazy" decoding="async" style="background:${CL[o.c].bg}"><div>⭐ ${f(val(o))}</div>${o.lk?'<span class="lkb">🔒</span>':''}</div>`).join('')}</div>`:'<div class="mut" style="text-align:center;margin-top:14px">Купи NFT или открой кейс, и они закружатся вокруг аватара</div>'}`;
   stageDrag();colDrag();if(!introDone){introDone=true;requestAnimationFrame(()=>requestAnimationFrame(()=>$('#stg').classList.add('in')))}
  }else if(tab=='s'){v.innerHTML=seg(sh2,'sh2',[['n','NFT'],['c','Кейсы'],['l','🍀 Удача']])+(sh2=='c'?casesHTML():sh2=='l'?luckHTML():nftHTML())
  }else if(tab=='w'){v.innerHTML=seg(gm,'gm',[['w','🎡 Колесо'],['m','⛏ Шахта'],['u','⬆️ Апгрейд'],['k','🪙 Монетка']])+(gm=='m'?minerHTML():gm=='u'?upHTML():gm=='k'?coinHTML():wheelHTML());minerUp();if(gm=='k')coinInit()
@@ -1134,7 +1157,7 @@ function openEx(){
  sheet(`<b>Обмен</b><div style="margin:6px 0 4px">${FXK.map(c=>`<div class="fxr" onclick="fxSheet('${c}')"><i class="fxi s">${KM[c].s}</i><span>${KM[c].n}</span><b>⭐ ${f(KM[c].v)}</b><span class="fxc" id="fxr_${c}"></span><span class="mut">›</span></div>`).join('')}</div><div class="mut" style="margin-top:2px;font-size:12px">Нажми на валюту, чтобы увидеть график. Комиссия 0,3%.</div><div class="mut" style="margin-top:10px">Отдаёшь</div>${row('a')}<input id="exa" type="number" inputmode="decimal" placeholder="Сумма" oninput="exPrev()"><div class="mut" style="margin-top:10px">Получаешь</div>${row('b')}<div class="val" id="exo" style="font-size:26px;margin:8px 0">0</div><button class="btn go" style="width:100%" onclick="doEx()">Обменять</button>${admBlock()}`);fxRows()}
 let ac='st',ae={pw:2,dur:60,t:'',x:'',s:'',dm:'',nft:'',c:'g',one:0,u:''};
 function admBlock(){
- if(!S.adm||!S.adk)return `<button class="btn" style="width:100%;margin-top:14px" onclick="admAsk()">🔑 Включить режим автора</button><div class="mut" style="text-align:center;margin-top:8px;font-size:12px">версия 9.14</div>`;
+ if(!S.adm||!S.adk)return `<button class="btn" style="width:100%;margin-top:14px" onclick="admAsk()">🔑 Включить режим автора</button><div class="mut" style="text-align:center;margin-top:8px;font-size:12px">версия 9.15</div>`;
  return `<div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)"><b>Режим автора</b><div class="row" style="margin-top:10px"><button class="btn go" onclick="admEv()">📣 Событие всем</button><button class="btn" onclick="admPun()">👤 Игроку</button></div><div class="chips">${K.map(c=>`<button class="chip ${ac==c.k?'on':''}" onclick="ac='${c.k}';openEx()">${c.s}</button>`).join('')}</div><input id="adA" type="number" inputmode="decimal" placeholder="Сколько выдать себе"><div class="row"><button class="btn go" onclick="admGive()">Выдать себе</button><button class="btn" onclick="S.adm=0;S.adk='';save();openEx()">Выключить</button></div><input id="adD" placeholder="Адрес сервера игроков (https://…)" value="${esc(S.dburl||'')}" style="margin-top:10px;font-size:14px"><button class="btn" style="width:100%;margin-top:8px" onclick="S.dburl=$('#adD').value.trim();save();toast('Адрес сохранён')">Сохранить адрес</button></div>`}
 function admAsk(){sheet(`<b>Режим автора</b><div class="mut" style="margin:4px 0 10px">Введи секретное слово (то же, что в Firebase в узле sec)</div><input id="adP" type="password" placeholder="Секретное слово" autocomplete="off"><div class="row"><button class="btn" onclick="openEx()">Назад</button><button class="btn go" onclick="admOn()">Включить</button></div>`)}
 async function admOn(){const k=$('#adP').value.trim();if(!k)return toast('Введи слово');
@@ -1226,7 +1249,7 @@ if(!S.v3){S.v3=1;S.adm=0}if(!S.v93a){S.v93a=1;S.adm=0;S.adk=''}
 if(!S.v9){S.v9=1;S.v8=1;S.v7=1;S.v6=1;S.v5=1;S.v4=1;S.st+=1000;S.boostUntil=Date.now()+36e5;save();updBal();bt();sheet(`<div class="val">🎉</div><div class="val" style="font-size:26px;margin:6px 0">Обновление 9.0!</div><div class="val" style="font-size:22px;color:var(--gold)">+1000 ⭐</div><div class="mut" style="text-align:center;margin:8px 0 12px">Первый час: удача на всё, кроме рынка. Новое: ⬆️ апгрейдер во вкладке «Игры», события от автора и меньше лагов.</div><button class="btn go" style="width:100%" onclick="closeSh()">Играть</button>`)}
 pullInbox();pollBattles();setInterval(pullInbox,30000);setInterval(pollBattles,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullInbox()});
 chPoll();setInterval(chPoll,6000);
-pullEvent();setInterval(pullEvent,45000);pullPun();setInterval(pullPun,45000);pullMusic();setInterval(pullMusic,20000);fxSync();setInterval(fxSync,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullEvent();pullPun();pullMusic();fxSync()}});muBtn();snowInit();advInit();coinResume();petBind();petInit();setInterval(petTick,5000);setInterval(()=>{if(S.pet&&!S.pet.dead&&petSat()<70&&!pdr&&!document.hidden)petSay('Я хочу кушать 🍖',3200)},15000);setInterval(petDraw,83);addEventListener('resize',petInit);document.addEventListener('visibilitychange',()=>{if(!document.hidden){petSync();petDraw()}});mig98();if(S.cp)mkStart();
+pullEvent();setInterval(pullEvent,45000);pullPun();setInterval(pullPun,45000);pullMusic();setInterval(pullMusic,20000);fxSync();setInterval(fxSync,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){pullEvent();pullPun();pullMusic();fxSync()}});muBtn();snowInit();advInit();coinResume();lgInit();chestImg();petBind();petInit();setInterval(petTick,5000);setInterval(()=>{if(S.pet&&!S.pet.dead&&petSat()<70&&!pdr&&!document.hidden)petSay('Я хочу кушать 🍖',3200)},15000);setInterval(petDraw,83);addEventListener('resize',petInit);document.addEventListener('visibilitychange',()=>{if(!document.hidden){petSync();petDraw()}});mig98();if(S.cp)mkStart();
 setInterval(()=>{document.querySelectorAll('.njt').forEach(e=>e.textContent=e.dataset.k=='l'?lcTxt():njTxt());if((njLeft()<=0||lcLeft()<=0)&&tab=='s'&&sh2=='c')render()},20000);
 const njN=setInterval(()=>{if(S.njW||njLeft()<=0){clearInterval(njN);return}if(!$('#sh').classList.contains('on')&&!$('#cs').classList.contains('on')){S.njW=1;save();sheet(`<div class="val">⏳</div><b style="display:block;text-align:center;font-size:20px">Кейс ниндзя скоро пропадёт</b><div class="mut" style="text-align:center;margin:8px 0 12px">Он будет доступен ещё 2 дня, потом исчезнет из магазина. Внутри зомби-мишка и редкий лягушонок-ниндзя.</div><button class="btn go" style="width:100%" onclick="closeSh();go('s');sh2='c';render()">К кейсам</button><button class="btn" style="width:100%;margin-top:8px" onclick="closeSh()">Понятно</button>`)}},3000);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
